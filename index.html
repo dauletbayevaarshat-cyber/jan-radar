@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жан радары</title>
+<meta name="claude:search" content="Мектептегі оқушылар мен мұғалімдердің эмоциялық жай-күйін ерте байқауға арналған платформа прототипі. Оқушы жеке QR-карточка арқылы Google Form-да көңіл-күйін белгілейді, психолог «үш сигнал» бойынша (көңіл-күй, сабаққа қатысу, Білім Класс журналынан алынған үлгерім) кімге қолдау керегін бағдаршам түрінде көреді және әрекет жоспарын жүргізеді. QR-карточкалар жасау, CSV/Excel жүктеу, сынып жетекшісі мен ұжым пульсі бөлімдері және ғылыми негіздеме бар. Mood check-in, early warning system, school wellbeing dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6372,#9aa3b2);
+--line:light-dark(#e3e7ee,#262b35);--card:light-dark(#f4f6fa,#161b23);--blue:light-dark(#0a5cff,#3d7bff);
+--g:#00a05a;--y:#ffb400;--r:#e6261f;--soft:light-dark(#eaf1ff,#14203a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#0a5cff;color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px;padding-top:22px}
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:4px 0 0;opacity:.92;max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto;padding-top:16px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.line{height:10px;background:linear-gradient(90deg,var(--r) 0 33.3%,var(--y) 33.3% 66.6%,var(--g) 66.6%)}
+main section{display:none;padding-block:24px 56px}
+main section.on{display:block}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:19px;margin:0 0 10px;font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 26px}
+.kpi{border-top:6px solid var(--blue);background:var(--card);padding:12px 14px;border-radius:0 0 10px 10px}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.g{border-color:var(--g)}.kpi.y{border-color:var(--y)}.kpi.r{border-color:var(--r)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button.link{border:0;background:none;color:var(--blue);padding:4px 0;min-height:0;text-decoration:underline}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:600;font-size:15px;display:block;margin:12px 0 6px}
+.q{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;background:none;min-height:56px}
+.row:hover{background:var(--card)}
+.row small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.row .side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block;background:var(--g)}
+.dot.l1{background:var(--y)}.dot.l2{background:var(--r)}
+.pips{display:flex;gap:4px}
+.pips i{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}
+.pips i.on{background:var(--r);border-color:var(--r);color:#fff}
+.st{font-size:13px;font-weight:600;color:var(--mute)}
+.st.no{color:var(--r)}
+.panel{background:var(--card);border-radius:14px;padding:16px;margin-bottom:22px}
+.panel ul,.panel ol{margin:0;padding-left:20px}
+.heat{border-collapse:separate;border-spacing:3px;font-size:13px}
+.heat td,.heat th{padding:0;text-align:center;font-weight:600}
+.heat td{width:34px;height:30px;border-radius:6px;color:#111}
+.heat th{color:var(--mute);font-weight:600;padding:0 4px}
+.heat th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend i{width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e6261f,#ffb400,#00a05a)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:2px solid var(--line);padding-top:6px}
+.bars div{flex:1;border-radius:5px 5px 0 0;min-height:3px}
+.bars div.miss{background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px);height:100%!important;opacity:.6}
+.blab{display:flex;gap:4px;font-size:12px;color:var(--mute)}
+.blab span{flex:1;text-align:center}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dh{background:var(--blue);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dh h3{font-size:26px;margin:0}
+.dh button{background:#fff;color:#111;border-color:#fff}
+.db{padding:18px 20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+table.t th{color:var(--mute);font-weight:600;font-size:13px}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.act.done b{text-decoration:line-through;color:var(--mute)}
+.phone{max-width:460px;margin:0 auto;background:var(--card);border-radius:28px;padding:22px;border:8px solid var(--ink)}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.faces button{border-radius:16px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;border-width:3px;background:var(--bg)}
+.faces button[aria-pressed=true]{border-color:var(--blue);background:var(--soft);color:var(--ink)}
+.faces svg{width:100%;max-width:54px}
+.help{display:flex;gap:12px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;font-weight:600;cursor:pointer}
+.help input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--r)}
+.breathe{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7fb0ff,#0a5cff);margin:18px auto;animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.breathe{animation:none;transform:scale(.85)}}
+.hot{background:var(--r);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}
+.hot b{font-size:22px}
+.msg{border-left:5px solid var(--blue);background:var(--bg);padding:10px 12px;margin-bottom:10px;border-radius:0 10px 10px 0}
+.msg.read{opacity:.55}
+.msg small{color:var(--mute);display:block}
+.ok{color:var(--g);font-weight:700}
+.warn{color:var(--r);font-weight:700}
+.prose{max-width:78ch}
+.prose h3{margin-top:30px}
+.prose li{margin-bottom:6px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.ev>div{padding:10px 12px 10px 0}
+.ev>div:last-child{border-left:4px solid var(--blue);padding-left:12px}
+@media(max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}.ev>div:last-child{border-left:0;border-top:2px dashed var(--line)}}
+.evh{font-weight:700;color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.steps>div{background:var(--card);border-radius:12px;padding:12px 14px;border-top:6px solid var(--blue)}
+.steps>div:nth-child(2){border-color:var(--y)}.steps>div:nth-child(3){border-color:var(--r)}.steps>div:nth-child(4){border-color:var(--g)}
+.src li{font-size:15px;overflow-wrap:anywhere}
+a{color:var(--blue)}
+pre{background:var(--card);padding:10px;border-radius:10px;font-size:13px;overflow-x:auto;white-space:pre-wrap}
+.empty{color:var(--mute);font-style:italic}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;background:#fff;color:#111}
+.card .qr svg{width:100%;max-width:150px;height:auto}
+.card b{display:block;font-size:20px;letter-spacing:1px}
+.card small{display:block;color:#555;font-size:12px}
+.noqr{padding:30px 6px;color:#555;font-size:13px}
+.fcard{border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;background:var(--bg)}
+.fcard .two{gap:8px 16px}
+.mini{font-size:12px;border-collapse:collapse}
+.mini td,.mini th{border:1px solid var(--line);padding:2px 5px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.mini th{color:var(--mute)}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt>div{background:var(--card);border-radius:12px;padding:14px;border-top:6px solid var(--line)}
+.opt>div.rec{border-color:var(--g)}
+.tag{display:inline-block;background:var(--g);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div style="flex:1 1 320px">
+   <h1>Жан радары</h1>
+   <p>Мектептегі эмоциялық жай-күйді ерте байқауға және қолдау көрсетуге арналған жүйе. Диагноз қоймайды, тек кімге қолдау керегін көрсетеді.</p>
+  </div>
+ </div>
+ <div class="wrap"><nav id="nav" aria-label="Бөлімдер">
+  <a href="#panel">Психолог</a><a href="#student">Оқушы</a><a href="#teacher">Сынып жетекшісі</a><a href="#staff">Ұжым пульсі</a><a href="#access">Кіру және QR</a><a href="#data">Деректер</a><a href="#about">Ғылыми негіз</a>
+ </nav></div>
+</header>
+<div class="line"></div>
+<main class="band"><div class="wrap">
+
+<section id="panel">
+ <h2>Кімге бүгін қолдау керек</h2>
+ <p class="note" id="mode"></p>
+ <div id="pempty" class="panel" hidden>
+  <h3>Нақты деректер әлі жоқ</h3>
+  <ol>
+   <li><a href="#data">«Деректер»</a> бөліміне Білім Класс журналының Excel файлын жүктеңіз. Сынып тізімі сол файлдан автоматты түрде жасалады.</li>
+   <li><a href="#access">«Кіру және QR»</a> бөлімінде Google Form сілтемесін қойып, оқушыларға арналған QR-карточкаларды басып шығарыңыз.</li>
+   <li>Оқушылар белгі қоя бастаған соң, Google Form жауаптарын CSV түрінде жүктеңіз.</li>
+  </ol>
+ </div>
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div>
+   <h3>Қолдау кезегі</h3>
+   <div class="chips" id="qf">
+    <button data-f="all" aria-pressed="true">Барлығы</button>
+    <button data-f="2" aria-pressed="false">Қызыл</button>
+    <button data-f="1" aria-pressed="false">Сары</button>
+    <button data-f="noact" aria-pressed="false">Әрекет жоспарланбаған</button>
+   </div>
+   <input id="qs" type="search" placeholder="Аты немесе сынып бойынша іздеу" aria-label="Іздеу" style="margin-bottom:6px">
+   <div id="queue"></div>
+   <h3 style="margin-top:30px">Сыныптар картасы: соңғы 10 күндегі орташа көңіл-күй</h3>
+   <div class="scroll"><table class="heat" id="heat"></table></div>
+   <div class="legend">1 өте нашар <i></i> 5 тамаша · штрихталған ұяшық: жауап жоқ</div>
+  </div>
+  <div>
+   <div class="panel"><h3>Сенім сандықшасы</h3><div id="box"></div></div>
+   <div class="panel"><h3>Сенімді ересегі жоқ оқушылар</h3><p class="note" style="margin:0 0 8px">Апталық сұрақтан алынған. Мектепке тиесілілік сезімі ең күшті қорғаушы факторлардың бірі, сондықтан әр балаға тәлімгер бекітіңіз.</p><div id="noad"></div></div>
+   <div class="panel"><h3>Жақсару байқалды: мадақтаңыз</h3><div id="up"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="student">
+ <h2>Оқушының күнделікті белгісі</h2>
+ <p class="note">Бұл экран оқушы QR-карточканы сканерлегенде ашылатын Google Form-ның қалай көрінетінін көрсетеді. Бір белгі шамамен 10 секунд алады. Демода оқушы тізімнен таңдалады.</p>
+ <div class="two" style="max-width:460px;margin:0 auto 14px">
+  <div><label for="sc">Сынып</label><select id="sc"></select></div>
+  <div><label for="sn">Оқушы</label><select id="sn"></select></div>
+ </div>
+ <div class="phone" id="phone"></div>
+ <div class="phone" style="margin-top:22px">
+  <h3>Сенім сандықшасы</h3>
+  <p class="note" style="margin-bottom:8px">Мұнда жазылған хат толық анонимді: атың да, сыныбың да сақталмайды.</p>
+  <textarea id="boxt" placeholder="Не мазалап жүр? Қорқыныш, сұрақ немесе біреуге көмек керек болса, жаз."></textarea>
+  <button class="pri" id="boxs" style="margin-top:10px;width:100%">Анонимді жіберу</button>
+  <p id="boxok" class="ok" hidden>Жіберілді. Психолог оқиды.</p>
+ </div>
+</section>
+
+<section id="teacher">
+ <h2>Сынып жетекшісінің көрінісі</h2>
+ <p class="note">Сынып жетекшісі оқушылардың жеке эмоциялық белгілерін көрмейді. Ол тек сыныптың жалпы көрсеткішін көреді, ал жауап саны 5-тен аз болса, ол да жасырылады. Пилот кезінде сынып жетекшісі платформаға кірмейді: психолог төмендегі есепті көшіріп, WhatsApp арқылы немесе қағаз түрінде береді.</p>
+ <div class="two" style="max-width:560px;align-items:end">
+  <div><label for="tc">Сынып</label><select id="tc"></select></div>
+  <div><button id="tcopy" style="width:100%">Сынып есебін көшіру</button></div>
+ </div>
+ <p id="tcok" class="ok" hidden></p>
+ <div class="kpis" id="tk"></div>
+ <div class="grid">
+  <div>
+   <h3>Сыныптың көңіл-күйі (жалпы)</h3>
+   <div class="bars" id="tb"></div><div class="blab" id="tbl"></div>
+   <h3 style="margin-top:26px">Қатысу мен үлгерім (Білім Класс журналынан)</h3>
+   <div class="scroll"><table class="t" id="tt"></table></div>
+  </div>
+  <div class="panel"><h3>Психологтан хабарлар</h3><div id="tn"></div></div>
+ </div>
+</section>
+
+<section id="staff">
+ <h2>Ұжым пульсі</h2>
+ <p class="note">Аптасына бір рет толтырылатын 3 сұрақ. Жауаптар анонимді. Мектеп бойынша жалпы көрсеткіш кемінде 5 жауап жиналғанда ғана көрсетіледі. Мұғалімдер бөлек анонимді Google Form арқылы жауап береді. Оның QR-постері «Кіру және QR» бөлімінде жасалады.</p>
+ <div class="grid">
+  <div>
+   <h3>Осы аптаның нәтижесі</h3>
+   <div id="sr"></div>
+  </div>
+  <div class="panel">
+   <h3>Сауалнаманың үлгісі</h3>
+   <div id="sf"></div>
+   <button class="pri" id="ss" style="margin-top:14px;width:100%">Анонимді жіберу</button>
+   <p id="sok" class="ok" hidden>Рақмет! Жауабыңыз жалпы көрсеткішке қосылды.</p>
+   <h3 style="margin-top:22px">5 минуттық қалпына келу</h3>
+   <ul>
+    <li>4–7–8 тынысы: 4 секунд дем алу, 7 секунд ұстау, 8 секунд шығару. Үш рет қайталаңыз.</li>
+    <li>Сабақ арасында 2 минут телефонсыз, терезеге қарап отыру.</li>
+    <li>Күн соңында «бүгін жақсы өткен 3 нәрсені» жазу.</li>
+    <li>Әріптеске бір жылы сөз айту. Ұжымдағы қолдау күйзелістен қорғайды.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="access">
+ <h2>Оқушылар мен мұғалімдер қалай кіреді</h2>
+ <p class="note">Ұсынылатын тәсіл: әр оқушыға жеке QR-карточка беріледі. Карточканы сканерлегенде Google Form ашылады, оқушының коды онда алдын ала толтырылған болады. Атын жазудың, құпиясөз енгізудің немесе бағдарлама орнатудың қажеті жоқ.</p>
+ <div class="opt">
+  <div class="rec"><span class="tag">Ұсынылады</span><h3>Жеке QR-карточка</h3>5–11 сыныптарға арналған. Оқушы телефон камерасымен сканерлейді, белгі қою 10 секунд алады. Картада аты мен коды жазылады. Код кездейсоқ жасалғандықтан, оны біреу болжап таба алмайды.</div>
+  <div><h3>Сынып постері және код</h3>Карточкасын жоғалтқан немесе ұмытқан оқушыларға арналған. Сыныптағы ортақ QR-ды сканерлеп, кодын өзі жазады.</div>
+  <div><h3>Сынып планшеті</h3>1–4 сыныптарға арналған. Мұғалім планшетте форманы ашады, бала смайликті өзі басады. Кіші жастағы балаларға жеке телефон қажет емес.</div>
+  <div><h3>Мұғалімдер</h3>Ұжым пульсі бөлек анонимді формамен жүргізіледі, оның QR-постері мұғалімдер бөлмесіне ілінеді. Сынып жетекшісі платформаға кірмейді, есепті психологтан алады.</div>
+ </div>
+ <p class="note" style="margin-top:14px">Неге Білім Класс логині емес? Біздің білуімізше, Білім Класс сыртқы қосымшаларға кіру мүмкіндігін ашық түрде бермейді. Сондықтан пилот кезеңінде одан тек журналдың Excel файлы алынады. Неге оқушының аты емес? Код арқылы оқушы өз атын жазбайды, ал кодтың кімге тиесілі екенін тек психолог біледі.</p>
+
+ <div class="grid" style="margin-top:22px">
+  <div>
+   <h3>1. Google Form жасаңыз</h3>
+   <pre id="fspec"></pre>
+   <button id="fcp">Форма сұрақтарын көшіру</button>
+   <h3 style="margin-top:24px">2. Алдын ала толтырылған сілтемені қойыңыз</h3>
+   <ol>
+    <li>Google Form-да ⋮ (үш нүкте) батырмасын басып, «Алдын ала толтырылған сілтеме алу» пунктін таңдаңыз.</li>
+    <li>«Код» өрісіне латын әріптерімен <b>KOD</b> деп жазыңыз.</li>
+    <li>«Сілтеме алу», содан кейін «Сілтемені көшіру» батырмасын басып, сілтемені осы жерге қойыңыз.</li>
+   </ol>
+   <label for="furl">Оқушыларға арналған форманың сілтемесі</label>
+   <input id="furl" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&amp;entry.123=KOD">
+   <label for="surl">Ұжым пульсі формасының сілтемесі (міндетті емес)</label>
+   <input id="surl" placeholder="https://docs.google.com/forms/d/e/.../viewform">
+   <button class="pri" id="usave" style="margin-top:10px">Сілтемелерді сақтау</button>
+   <p id="ust" role="status"></p>
+  </div>
+  <div>
+   <h3>3. Оқушылар тізімі және кодтар</h3>
+   <p class="note" style="margin-bottom:8px" id="rnote"></p>
+   <div class="two" style="align-items:end"><div><label for="rc">Сынып</label><select id="rc"></select></div><div id="rcount" class="note" style="margin:0 0 12px"></div></div>
+   <div class="scroll" style="max-height:380px;overflow-y:auto"><table class="t" id="rt"></table></div>
+   <details style="margin-top:10px" id="radd"><summary>Тізімді қолмен қосу</summary>
+    <label for="rac">Сынып (мысалы, 7А)</label><input id="rac">
+    <label for="ran">Аты-жөндері (әр жолға біреуі)</label><textarea id="ran"></textarea>
+    <button id="rab" style="margin-top:8px">Тізімге қосу</button>
+   </details>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">4. QR-карточкалар</h3>
+ <p class="note">Карточкаларды файл ретінде жүктеп, браузерде ашып, басып шығарыңыз (Ctrl+P). Файлда сыныптың ортақ QR-постері де бар.</p>
+ <div class="chips">
+  <button class="pri" id="dlc">Осы сыныптың карточкаларын жүктеу</button>
+  <button id="dla">Барлық сыныптардың карточкалары</button>
+  <button id="dlr">Тізімнің сақтық көшірмесі (CSV)</button>
+ </div>
+ <label for="rrest">Сақтық көшірмеден қалпына келтіру</label><input type="file" id="rrest" accept=".csv,text/csv" style="max-width:420px">
+ <p id="dlst" role="status"></p>
+ <div class="cards" id="cards" style="margin-top:12px"></div>
+</section>
+
+<section id="data">
+ <h2>Деректерді жүктеу</h2>
+ <p class="note">Барлық дерек тек осы құрылғының браузерінде өңделеді және ешқайда жіберілмейді.</p>
+ <div class="grid">
+  <div>
+   <h3>Білім Класс: үлгерім мен қатысу</h3>
+   <ol>
+    <li>Білім Класс жүйесінде <b>Журнал</b> бөлімін ашып, сынып пен пәнді таңдаңыз. Кезең ретінде соңғы 3–4 аптаны алыңыз.</li>
+    <li>«Excel-ге жүктеу» («Скачать в Excel») батырмасын басыңыз.</li>
+    <li>Файлды осы жерге салыңыз. Бірнеше пән мен сыныптың файлын бірден жүктеуге болады.</li>
+   </ol>
+   <p class="note">Жүйе күндер жазылған бағандарды, бағаларды (ФО: 10 баллдық, 5 баллдық немесе %) және сабақ жіберу белгілерін (н, б, у, о т.б.) өзі табады. Оқушылар әр түрлі пәндердің файлдары бойынша аты-жөні арқылы біріктіріледі. Сынып тізімі мен кодтар да осы файлдан жасалады. Файл дұрыс танылмаса, «Қолмен баптау» бөлімінде тақырып жолын және аты-жөні бағанын өзіңіз көрсетіңіз. Тоқсандық есеп сияқты күні жоқ кестелер бір кезеңнің деректері ретінде қабылданады.</p>
+   <label for="gf">Excel немесе CSV файлдары</label>
+   <input type="file" id="gf" multiple accept=".xlsx,.xls,.csv">
+   <p id="gst" role="status"></p>
+   <div id="gq"></div>
+   <h3 style="margin-top:20px">Жүктелген журналдар</h3>
+   <div id="gl"></div>
+
+   <h3 style="margin-top:28px">Google Form жауаптары: көңіл-күй белгілері</h3>
+   <p class="note">Google Sheets-те «Файл», «Жүктеу», «CSV» батырмаларын басыңыз. Бағандар форманың сұрақтары бойынша танылады.</p>
+   <label for="f1">CSV файлы</label><input type="file" id="f1" accept=".csv,text/csv,text/plain">
+   <h3 style="margin-top:24px">Google Form жауаптары: ұжым пульсі</h3>
+   <label for="f3">CSV файлы</label><input type="file" id="f3" accept=".csv,text/csv,text/plain">
+   <p id="dst" role="status"></p>
+  </div>
+  <div class="panel">
+   <h3>Режим</h3>
+   <p id="dmode"></p>
+   <div class="chips"><button id="vs" aria-pressed="false">Үлгі деректер</button><button id="vr" aria-pressed="false">Нақты деректер</button></div>
+   <button id="dclear" style="width:100%;margin-top:6px">Осы браузердегі барлық деректі өшіру</button>
+   <p id="dclr" class="note" style="margin-top:8px"></p>
+   <p class="note" style="margin-top:12px">Ойдан жасалған үлгі деректер: 14 сынып, 294 оқушы, соңғы 15 оқу күні. Есімдер ойдан алынған.</p>
+   <h3 style="margin-top:18px">Қолмен толтыруға арналған үлгі</h3>
+   <p class="note" style="margin-bottom:6px">Білім Класс файлы танылмаса, үлгерім мен қатысуды осы пішімде CSV ретінде жүктеуге болады.</p>
+   <pre id="tpl2"></pre>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="prose">
+ <h2>Ғылыми негіз және жобаның логикасы</h2>
+ <p><b>Негізгі тұжырым.</b> «Жан радары» тест те, диагноз да емес. Ол үш белгіні біріктіріп, кімге қолдау керегін ерте көрсетеді: оқушының өз көңіл-күйі, сабаққа қатысуы және үлгерімі. Әрбір сары немесе қызыл белгіден кейін міндетті түрде нақты әрекет жоспарланады. Бір сигнал ештеңені дәлелдемейді, ал үш сигнал қатар түссе, бала көмекке мұқтаж болуы ықтимал.</p>
+ <div class="steps" style="margin:16px 0 8px">
+  <div><b>Жасыл: ~80%</b><br>Сигнал жоқ немесе біреу ғана. Жалпы алдын алу жұмысы жүреді.</div>
+  <div><b>Сары: ~15%</b><br>Екі сигнал бар немесе буллинг туралы белгі қойылған. Психолог бір апта ішінде әңгімелеседі.</div>
+  <div><b>Қызыл: ~5%</b><br>Үш сигнал бар, бала өзі көмек сұраған немесе көңіл-күйі 5 күн бойы өте төмен. Психолог сол күні байланысады.</div>
+  <div><b>Мадақтау</b><br>Көрсеткіштер жақсарса, баланы мадақтап, нәтижені тіркеу керек.</div>
+ </div>
+ <p class="note">Пайыздар көп деңгейлі қолдау жүйесінің (MTSS) шамамен алынған межелері. Қызыл үлесі 5–7%-дан тұрақты түрде асса, шектерді қайта қарау керек.</p>
+
+ <h3>Өзектілігі: Қазақстандағы жағдай</h3>
+ <ul>
+  <li>ҚР Оқу-ағарту министрлігі «Қазақстан балалары» 2026–2030 тұжырымдамасы аясында балаларды психологиялық диагностикалау мен сүйемелдеудің бірыңғай цифрлық платформасын құруды жоспарлап отыр. Мақсаты – тәуекелдерді жүйелі анықтау және баланың жай-күйінің динамикасын бақылау. Сарапшылар бұл ретте таңба тағу мен ата-ана келісімі мәселесін көтеруде. «Жан радары» осы бағытқа сай келеді және мектеп деңгейінде қазір-ақ қолдануға болатын этикалық үлгі ұсынады.</li>
+  <li>Психологтардың жүктемесі өте жоғары. Министрдің айтуынша, ел бойынша бір психологқа орташа 300-ден астам оқушы келеді, ал Астана, Алматы, Шымкентте мың және одан да көп. Кейбір деректерде бұл көрсеткіш 800-ге дейін жетеді. Психолог барлық баланы өзі көріп үлгере алмайды, сондықтан ерте ескерту жүйесі қажет.</li>
+  <li>2024 жылғы 16 маусымнан бастап буллинг пен кибербуллинг үшін жауапкершілік енгізілді. 2024 жылы 1800-ден астам бала буллинг туралы шағымданған.</li>
+  <li>UNICEF деректері бойынша суицид Қазақстандағы жасөспірімдер арасында сыртқы себептерден болатын өлімнің басты себебі. Сондықтан 2015 жылдан бері мектептерде алдын алу бағдарламасы жүргізіліп келеді. Бағдарлама депрессия белгілері мен төмен төзімділікті негізгі қауіп факторы ретінде атайды.</li>
+  <li>Нормативтік негіз: Оқу-ағарту министрінің 2025 жылғы 29 сәуірдегі №92 бұйрығы (психологиялық-педагогикалық сүйемелдеу қызметінің қағидалары) және «Дербес деректер және оларды қорғау туралы» ҚР Заңы (№94-V). Денсаулыққа қатысты мәлімет – қолжетімділігі шектеулі дерек, кәмелетке толмағандар үшін заңды өкілінің келісімі қажет.</li>
+ </ul>
+
+ <h3>Зерттеу нәтижелері және платформадағы шешімдер</h3>
+ <div class="ev"><div class="evh">Ғылым не дейді</div><div class="evh">Платформада қалай ескерілді</div></div>
+ <div class="ev"><div>Ерте ескерту жүйелері (Balfanz т.б., «ABC» индикаторлары): сабаққа қатысу мен үлгерім – оқудан шығудың сенімді болжаушылары. Мінез-құлық индикаторының дәлелі әлсіз.</div><div>«Үш сигнал» ережесі: көңіл-күй, қатысу, үлгерім. Мінез-құлықты әдейі қоспадық, себебі оның дәлелі әлсіз және ол жазалауға жол ашады.</div></div>
+ <div class="ev"><div>Тек белгілеудің өзі жеткіліксіз. Ірі бір ауданда жүйе қиын оқушыларды анықтады, бірақ нақты әрекет болмағандықтан нәтиже аз болды.</div><div>Әр сары және қызыл оқушыға әрекет жоспары, жауапты адам мен мерзім белгіленеді. Кезекте «әрекет жоспарланбаған» сүзгісі бар.</div></div>
+ <div class="ev"><div>Сезімді сөзбен атау эмоцияны реттеуге көмектеседі. Жасөспірімдерде сезімдерді нақты ажырату қабілеті төмен, ал жоғары болса, күйзеліс кезінде мазасыздық пен депрессиядан қорғайды.</div><div>Смайликтен кейін оқушы сезімін сөзбен атайды. Белгі қоюдың өзі әлеуметтік-эмоциялық дағдыны дамытатын жаттығуға айналады.</div></div>
+ <div class="ev"><div>Мектепке тиесілілік сезімі және сенімді ересектің болуы – жасөспірімдердің психикалық денсаулығын қорғайтын фактор (CDC, 2023 жылғы YRBS деректері).</div><div>Апталық сұрақ: «Сөйлесе алатын ересек адамың бар ма?». «Жоқ» деп жауап бергендер бөлек тізімге шығады, оларға тәлімгер бекітіледі.</div></div>
+ <div class="ev"><div>Смартфонмен күніне екі рет жүргізілген қысқа бағалауларға жасөспірімдер 91,6% жауап берген (PubMed, Unzueta Saavedra т.б., 2025). Демек, күнделікті белгі қою іс жүзінде мүмкін.</div><div>Белгі 10 секунд алады, бағдарлама орнату қажет емес. Жауап бермеу сигнал болып саналмайды, бұл қысым жасамау үшін.</div></div>
+ <div class="ev"><div>Суицид туралы сұрау қауіпті арттырмайды (DeCou және Schumann мета-талдауы, 13 зерттеу). Бірақ күнделікті қосымша дағдарысқа тез әрі жедел жауап бере алмайды.</div><div>Тікелей сұрақ қойылмайды. Оның орнына «психологпен сөйлескім келеді» батырмасы, 150 және 112 нөмірлері, сондай-ақ қызыл деңгейге психологтың сол күні жауап беру ережесі бар. Тереңірек скрининг тек маманның өзімен жүргізіледі.</div></div>
+ <div class="ev"><div>Оқушылар құпиялыққа алаңдаса, жауаптары шынайы болмай қалады (2026 жылғы мектеп скринингі зерттеуі). Кіші топтар бойынша есеп беру кезінде кемінде 5 (кейде 10) жауап талап етіледі.</div><div>Жеке деректі тек психолог көреді. Сынып жетекшісі мен ұжым тек жалпы көрсеткішті көреді, ол да жауап саны 5-тен кем болса жасырылады. Сенім сандықшасы толық анонимді.</div></div>
+ <div class="ev"><div>Онлайн-бақылау бағдарламалары психикалық денсаулықты қорғау орнына тәртіптік жазаға жиі пайдаланылады, бұл осал топтарға көбірек зиян келтіреді (CDT, «Hidden Harms», 2022).</div><div>Телефон, әлеуметтік желі немесе хаттар бақыланбайды, жасанды интеллект болжамы жоқ. Деректер жазалау үшін қолданылмайды, бұл ереже ата-аналарға арналған келісім хатында жазылады.</div></div>
+ <div class="ev"><div>Мұғалімнің кәсіби күйзелісі мұғалім мен оқушы арасындағы қарым-қатынасты бұзып, оқушылардың әл-ауқатына қауіп төндіреді (Oxford зерттеуі).</div><div>«Ұжым пульсі» бөлімі: аптасына 3 анонимді сұрақ және қалпына келуге арналған кеңестер.</div></div>
+ <div class="ev"><div>Әлеуметтік-эмоциялық оқыту бойынша мета-талдаулар: 213 бағдарламада үлгерім 11 пайыздық пунктке жақсарған (Durlak, 2011). 424 зерттеуде дағдылар, мектеп климаты мен үлгерім жақсарған (Cipriano, 2023).</div><div>Платформа әлеуметтік-эмоциялық оқытуды алмастырмайды, ол оның құралы ғана. Деректер қай сыныпқа топтық сабақ керегін көрсетеді.</div></div>
+ <div class="ev"><div>Ұқсас платформалар бар: Closegap (АҚШ, 2000-нан астам мектеп), Йель университетінің Mood Meter / How We Feel, Zones of Regulation. Олар кең тараған, бірақ тиімділігінің тәуелсіз дәлелдері әзірге аз.</div><div>Сондықтан біз өз пилотымыздың нәтижелерін өлшейміз: қатысу үлесі, анықталған оқушылар саны, белгіден әрекетке дейінгі уақыт, өз еркімен келгендер саны.</div></div>
+ <div class="ev"><div>WHO-5 әл-ауқат индексі жасөспірімдерде бірінші сұрағынсыз (WHO-4) сенімдірек жұмыс істейді (PubMed, Cosma т.б., 2022, HBSC, 74 071 жасөспірім).</div><div>Келесі кезеңде апталық сауалнамаға дереккөзін көрсете отырып, стандартталған әдістеме қосуға болады. Ереженің 15-тармағына сәйкес авторлық әдістемелер тек рұқсатпен қолданылады.</div></div>
+
+ <h3>Бастапқы идеядан не өзгерді</h3>
+ <ul>
+  <li><b>Қосылды:</b> әрекет жоспары мен мерзім, сенімді ересек туралы сұрақ, сезімді сөзбен атау, буллинг туралы апталық сұрақ, мадақтау тізімі, кемінде 5 жауап ережесі, CSV арқылы пилот жүргізу мүмкіндігі.</li>
+  <li><b>Өзгерді:</b> бағалардың өзі емес, тек олардың өзгерісі көрсетіледі. Баға мен қатысу дерегі болмаса, көңіл-күй сигналының өзі сары деңгей береді.</li>
+  <li><b>Алынып тасталды:</b> мінез-құлық индикаторы, тікелей суицид туралы сұрақ, жасанды интеллект болжамы, оқушыларға рейтинг жасау.</li>
+ </ul>
+
+ <h3>Тәуекелдер және оларды азайту жолдары</h3>
+ <ul>
+  <li><b>Таңба тағу:</b> «қызыл» деген сөз балаға ешқашан көрсетілмейді, ол тек психологқа арналған жұмыс белгісі.</li>
+  <li><b>Жалған дабыл:</b> бір сигнал ешқашан сары деңгей бермейді, шешімді әрқашан маман қабылдайды.</li>
+  <li><b>Шаршау:</b> белгі қою ерікті. Пилоттан кейін жиілігін аптасына 3 ретке дейін азайтуға болады.</li>
+  <li><b>Құпиялылық:</b> пилотта аттың орнына код қолданылады. Ата-анадан жазбаша келісім алынады, оқушы кез келген уақытта бас тарта алады, деректер оқу жылының соңында өшіріледі.</li>
+ </ul>
+
+ <h3>Бір апталық пилот жоспары</h3>
+ <div class="steps">
+  <div><b>Дүйсенбі–сейсенбі</b><br>Директормен келісу, ата-аналарға хат пен келісім парағын жіберу, кодтар тізімін дайындау.</div>
+  <div><b>Сәрсенбі–жұма</b><br>2 сыныпта (мысалы, 7 және 9) таңертең QR арқылы белгі қою.</div>
+  <div><b>Жұма</b><br>CSV файлын жүктеу, сары және қызыл оқушылармен әңгімелесу, әрекеттерді тіркеу.</div>
+  <div><b>Нәтиже</b><br>Қатысу %, анықталған оқушылар саны, көмек сұрағандар, әрекетке дейінгі уақыт, оқушылардың пікірлері.</div>
+ </div>
+
+ <h3>Дереккөздер</h3>
+ <ol class="src">
+  <li><a href="https://www.gov.kz/memleket/entities/edu/press/news/details/1150518?lang=kk">ҚР Оқу-ағарту министрлігі: бірыңғай цифрлық платформа</a></li>
+  <li><a href="https://bizmedia.kz/2026-02-23-zashhita-ili-klejmo-kak-v-kazahstane-hotyat-oczifrovat-psihiku-shkolnikov/">Bizmedia.kz: «Защита или клеймо?» (2026)</a></li>
+  <li><a href="https://kazpravda.kz/n/glava-mon-na-tysyachu-shkolnikov-odin-psiholog-v-krupnyh-gorodah-kazahstana">Kazpravda: психологтардың жүктемесі</a></li>
+  <li><a href="https://www.24.kz/ru/news/obrazovanie-i-nauka/699801-bolee-8-tysyach-psikhologov-rabotayut-v-shkolakh-kazakhstana">24.kz: мектептердегі 8 мың психолог</a></li>
+  <li><a href="https://www.inform.kz/ru/shtrafi-i-ohranniy-order-kak-reshayut-problemu-bullinga-v-stranah-tsentralnoy-azii-290f6c">Kazinform: буллинг үшін жауапкершілік</a></li>
+  <li><a href="https://24.kz/ru/news/social/694584-bolshe-1800-detej-zayavili-o-bullinge-v-kazakhstane-v-2024-godu">24.kz: 2024 жылы 1800-ден астам шағым</a></li>
+  <li><a href="https://www.unicef.org/documents/mental-health-promotion-and-suicide-prevention-schools-kazakhstan">UNICEF: Mental health promotion and suicide prevention in schools (Kazakhstan)</a></li>
+  <li><a href="https://www.unicef.org/kazakhstan/en/reports/assessment-suicide-preventative-activities-kazakhstan-kyzylorda-and-east-kazakhstan">UNICEF: Assessment of suicide preventative activities in Kazakhstan</a></li>
+  <li><a href="https://adilet.zan.kz/rus/docs/V2500036047">Әділет: №92 бұйрық (2025)</a></li>
+  <li><a href="https://adilet.zan.kz/rus/docs/Z1300000094">Әділет: «Дербес деректер және оларды қорғау туралы» Заң</a></li>
+  <li><a href="https://ies.ed.gov/ncee/rel/regions/northwest/pdf/REL_2021097_appendices.pdf">IES REL: ерте ескерту индикаторлары (қосымшалар)</a></li>
+  <li><a href="https://www.edweek.org/leadership/most-schools-have-early-warning-systems-how-well-do-they-work/2024/02">EdWeek (2024): ерте ескерту жүйелері қаншалықты тиімді</a></li>
+  <li><a href="https://www.cdc.gov/mmwr/volumes/73/su/su7304a9.htm">CDC MMWR (2024): қорғаушы факторлар</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/21291449/">Durlak т.б. (2011), Child Development</a></li>
+  <li><a href="https://academic.oup.com/chidev/article-abstract/94/5/1181/8255238">Cipriano т.б. (2023), Child Development</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/28678380/">DeCou, Schumann: суицидалдықты бағалаудың ятрогендік қаупі (мета-талдау)</a></li>
+  <li><a href="https://journals.sagepub.com/doi/full/10.1177/0956797618773357">Psychological Science (2018): жасөспірімдік кезеңдегі эмоцияларды ажырату</a></li>
+  <li><a href="https://doi.org/10.2196/66187">Unzueta Saavedra т.б. (2025), JMIR Form Res. Дереккөз: PubMed</a></li>
+  <li><a href="https://doi.org/10.3390/ijerph19169798">Cosma т.б. (2022), IJERPH: WHO-4. Дереккөз: PubMed</a></li>
+  <li><a href="https://cdt.org/wp-content/uploads/2022/08/Hidden-Harms-The-Misleading-Promise-of-Monitoring-Students-Online-Research-Summary-Final-Accessible.pdf">CDT (2022): Hidden Harms</a></li>
+  <li><a href="https://eprints.worc.ac.uk/16519/1/1-s2.0-S1054139X26002223-main.pdf">Journal of Adolescent Health (2026): скрининг кезіндегі анонимдік</a></li>
+  <li><a href="https://education.mn.gov/MDE/about/MDE086067">Миннесота білім департаменті: кіші топтарды жасыру ережесі</a></li>
+  <li><a href="https://www.ohioschoolboards.org/sites/default/files/MTSS%20Matrix.pdf">MTSS деңгейлері</a></li>
+  <li><a href="https://ora.ox.ac.uk/objects/uuid:59ddc105-8ff5-4768-9433-bb9710a65be9/files/r0c483m819">Oxford: мұғалімнің әл-ауқаты және оқушылар</a></li>
+  <li><a href="https://closegap.org/">Closegap</a> · <a href="https://medicine.yale.edu/news-article/the-how-we-feel-app-helping-emotions-work-for-us-not-against-us/">How We Feel (Yale)</a> · <a href="https://zonesofregulation.com/research/">Zones of Regulation</a></li>
+ </ol>
+ </div>
+</section>
+
+</div></main>
+
+<dialog id="dlg"><div id="dlgc"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const f1=x=>x==null?'—':x.toFixed(1);
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const sd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dm=s=>{const d=sd(s);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
+const WD=['Жс','Дс','Сс','Ср','Бс','Жм','Сб'];
+const TODAY=ds(new Date());
+const KEY='janradar.v1';
+let L;try{L=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){L={}}
+for(const k of ['add','notes','box','staff','roster','gfiles'])L[k]=L[k]||[];
+for(const k of ['acts','read','pulse'])L[k]=L[k]||{};
+if(!L.view)L.view=L.csv1||L.roster.length?'real':'sample';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
+const flash=(el,t,ok=true)=>{el.className=ok?'ok':'warn';el.textContent=t};
+
+const WORDS={1:['мұңды','жалғыз','қорқып тұрмын','ашулы','шаршадым','үмітсіз'],2:['уайымдап жүрмін','ренжулі','мазасыз','ашулы','шаршаңқы','жалықтым'],3:['тыныш','жай ғана','ойлы','шаршаңқы','түсініксіз'],4:['жақсы','тыныш','қызығып жүрмін','сенімді','ризамын'],5:['қуанышты','шабытты','бақытты','мақтанамын','ризамын']};
+const REASONS=['сабақ','достар','үй','денсаулық','ұйқы','телефон, интернет','мұғалім','басқа'];
+const FACE=['','Өте нашар','Нашар','Орташа','Жақсы','Тамаша'];
+const ACTS=['Жеке әңгіме','Ата-анамен кездесу','Сынып жетекшісімен кеңес','Топтық сабаққа қосу','Тәлімгер (сенімді ересек) бекіту','Медициналық маманға бағыттау','Мадақтау, қолдау сөзі'];
+const mcol=m=>{if(m==null)return 'transparent';const s=[[230,38,31],[255,180,0],[0,160,90]];const t=(Math.max(1,Math.min(5,m))-1)/4*2;const i=Math.min(1,Math.floor(t)),f=t-i;const c=s[i].map((v,k)=>Math.round(v+(s[i+1][k]-v)*f));return `rgb(${c})`};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function schoolDays(n){const out=[];const d=new Date();while(out.length<n){const w=d.getDay();if(w>0&&w<6)out.push(ds(d));d.setDate(d.getDate()-1)}return out.reverse()}
+const weekKey=s=>{const d=sd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
+
+/* codes */
+const ALPH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const normCls=c=>String(c||'').trim().toUpperCase().replace(/[\s«»"“”'()-]/g,'');
+function newCode(cls,used){for(;;){let s='';const a=new Uint32Array(3);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<3;i++)a[i]=Math.random()*1e9}for(const x of a)s+=ALPH[x%ALPH.length];const c=normCls(cls)+'-'+s;if(!used.has(c)){used.add(c);return c}}}
+const usedCodes=()=>new Set(L.roster.flatMap(r=>[r.code,...(r.old||[])]));
+const nkey=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яәіңғүұқөһ\s-]/gi,'').trim().split(/\s+/).slice(0,2).join(' ');
+let uid=Date.now();
+
+/* sample */
+function gen(){
+ const r=rng(20261214),pick=a=>a[Math.floor(r()*a.length)];
+ const boys=['Әли','Нұрасыл','Ерасыл','Алихан','Темірлан','Санжар','Дінмұхаммед','Айбар','Мирас','Нұрислам','Арсен','Ислам','Бекзат','Ернұр','Әмір','Абылай','Жансұлтан','Рамазан','Дамир','Ақжол'];
+ const girls=['Аружан','Айару','Томирис','Жансая','Інжу','Аяулым','Медина','Әсел','Дана','Сезім','Айлин','Камила','Назерке','Нұрай','Ақбота','Мейіржан','Айгерім','Зере','Жібек','Аида'];
+ const sur='АБДЕЖИКМНОРСТҚӘ'.split('');
+ const classes=['1А','2А','3А','4А','5А','5Ә','6А','7А','7Ә','8А','9А','9Ә','10А','11А'];
+ const days=schoolDays(15);const wk=[...new Set(days.map(weekKey))].slice(-3);
+ const S={students:[],days,weeks:wk.map(w=>dm(w)+' аптасы'),mood:{},abs:{},grd:{},pulse:{},box:[],sample:true};
+ const W=m=>{const a=WORDS[m];const o=[pick(a)];if(r()<.4){const b=pick(a);if(b!==o[0])o.push(b)}return o};
+ const R=m=>{if(m>=4&&r()<.5)return[];const a=m<=2?['сабақ','достар','үй','ұйқы','денсаулық']:['достар','сабақ','үй','ұйқы'];return[pick(a)]};
+ const used=new Set();let n=0;
+ for(const c of classes)for(let i=0;i<21;i++){
+  const id='s'+(++n);let code;do{code=c+'-'+[0,0,0].map(()=>ALPH[Math.floor(r()*ALPH.length)]).join('')}while(used.has(code));used.add(code);
+  S.students.push({id,cls:c,code,name:(r()<.5?pick(girls):pick(boys))+' '+pick(sur)+'.'});
+  const x=r();const type=x<.025?'crisis':x<.11?'decline':x<.17?'improve':'ok';
+  const base=Math.min(4.8,Math.max(2.8,3.95+(r()-.5)*1.2));
+  S.mood[id]={};
+  const helpDay=type==='crisis'&&r()<.6?days.length-1-Math.floor(r()*3):(type==='ok'&&r()<.008?days.length-1:-1);
+  days.forEach((d,k)=>{
+   if(r()<.13&&k!==helpDay)return;
+   let m=base+(r()-.5)*1.4;
+   if(type==='decline'&&k>=10)m=base-1.7-r()*.8;
+   if(type==='crisis'&&k>=8)m=1.3+r()*1;
+   if(type==='improve')m=base-1.3+k/(days.length-1)*1.7+(r()-.5)*.5;
+   m=Math.max(1,Math.min(5,Math.round(m)));
+   S.mood[id][d]={m,w:W(m),rs:R(m),h:k===helpDay};
+  });
+  const ab=()=>r()<.18?1:0;
+  S.abs[id]=type==='crisis'?[ab(),1+Math.floor(r()*2),3+Math.floor(r()*3)]:type==='decline'?[ab(),ab(),r()<.2?3:1]:[ab(),ab(),ab()];
+  const g=62+r()*34,nz=()=>(r()-.5)*6,cl=v=>Math.round(Math.max(20,Math.min(100,v)));
+  S.grd[id]=type==='crisis'?[cl(g+nz()),cl(g-6),cl(g-20)]:type==='decline'?[cl(g+nz()),cl(g+nz()),cl(g-12-r()*8)]:type==='improve'?[cl(g-10),cl(g-4),cl(g+4)]:[cl(g+nz()),cl(g+nz()),cl(g+nz())];
+  S.pulse[id]={adult:type==='crisis'?r()<.5:r()>.1,hurt:r()<(type==='ok'?.03:.25)};
+ }
+ const t=days.at(-1),y=days.at(-2);
+ S.box=[
+  {id:'b1',d:t,t:'Үзілісте бір топ бала мені телефонға түсіріп, күледі. Мұғалімге айтуға қорқамын.'},
+  {id:'b2',d:t,t:'Соңғы кездері үйде ата-анам жиі ұрсысады, сабаққа көңілім бөлінеді.'},
+  {id:'b3',d:y,t:'ҰБТ-дан қатты қорқамын, түнде ұйықтай алмаймын.'},
+  {id:'b4',d:y,t:'Достарым менімен сөйлеспей қойды, себебін білмеймін.'}];
+ S.staff=[];for(let i=0;i<21;i++)S.staff.push({d:t,a:Math.max(1,Math.min(5,Math.round(3.2+(r()-.5)*3))),b:Math.max(1,Math.min(5,Math.round(3.6+(r()-.5)*2.6))),c:Math.max(1,Math.min(5,Math.round(3.5+(r()-.5)*2.4)))});
+ return S;
+}
+
+/* CSV */
+function parseCSV(txt){
+ txt=txt.replace(/^﻿/,'');const first=txt.split(/\r?\n/)[0]||'';
+ const dl=(first.split(';').length>first.split(',').length)?';':(first.split('\t').length>first.split(',').length?'\t':',');
+ const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];
+  if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===dl){row.push(cur);cur=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}
+  else cur+=ch}
+ if(cur||row.length){row.push(cur);rows.push(row)}
+ return rows.filter(r=>r.some(c=>String(c).trim()));
+}
+const col=(h,keys)=>h.findIndex(x=>keys.some(k=>String(x).toLowerCase().includes(k)));
+function pDate(s){s=String(s||'').trim();let m;
+ if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))return `${m[1]}-${m[2]}-${m[3]}`;
+ if(m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/))return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+ return null}
+const yes=s=>/^(иә|ия|да|yes|y|1|true)/i.test(String(s||'').trim());
+const no=s=>/^(жоқ|жок|нет|no|n|0|false)/i.test(String(s||'').trim());
+
+/* Білім Класс / Excel analysis */
+const MON=[['қаңтар','янв','jan'],['ақпан','фев','feb'],['наурыз','мар','mar'],['сәуір','апр','apr'],['мамыр','май','мая','may'],['маусым','июн','jun'],['шілде','июл','jul'],['тамыз','авг','aug'],['қыркүйек','сен','sep'],['қазан','окт','oct'],['қараша','ноя','nov'],['желтоқсан','дек','dec']];
+const MONS=['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'];
+function monthOf(t){t=String(t||'').toLowerCase().trim();if(!t||/\d{1,2}[.\/]\d/.test(t))return 0;
+ for(let i=0;i<12;i++){for(const p of MON[i])if(new RegExp('(^|[^а-яәіңғүұқөһa-z])'+p).test(t))return i+1;if(new RegExp('(^|[^а-яәіңғүұқөһa-z])'+MONS[i]+'[а-яәіңғүұқөһ]*\\.?$').test(t)&&t.length<=12)return i+1}
+ return 0}
+function yearFor(m){const t=new Date();const sy=t.getMonth()>=8?t.getFullYear():t.getFullYear()-1;return m>=9?sy:sy+1}
+function mk(y,m,d){if(m<1||m>12||d<1||d>31)return null;const s=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const dt=sd(s);if(dt.getMonth()!==m-1)return null;const now=new Date();if(dt-now>864e5*2||now-dt>864e5*400)return null;return s}
+function hdrDate(v,mon){
+ if(v instanceof Date&&!isNaN(v)){const d=new Date(v.getTime()+12*36e5);return mk(d.getFullYear(),d.getMonth()+1,d.getDate())}
+ if(typeof v==='number'){if(v>30000&&v<60000){const d=new Date(Math.round((v-25569)*864e5));return mk(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+  if(Number.isInteger(v)&&v>=1&&v<=31&&mon)return mk(yearFor(mon),mon,v);return null}
+ const s=String(v||'').trim();if(!s)return null;let m;
+ if(m=s.match(/^(\d{1,2})[.\/-](\d{1,2})(?:[.\/-](\d{2,4}))?$/)){const y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):yearFor(+m[2]);return mk(y,+m[2],+m[1])}
+ if(m=s.match(/^(\d{1,2})\s*([^\d\s.,]+)/)){const mo=monthOf(m[2]);if(mo)return mk(yearFor(mo),mo,+m[1])}
+ if(m=s.match(/^(\d{1,2})$/)){if(mon)return mk(yearFor(mon),mon,+m[1])}
+ return null}
+const HN=/фио|ф\.и\.о|аты|оқушы|ученик|обучающ|тегі|фамил|студент|білім алушы|учащ/i;
+const ABS=/^(н|нб|н\/б|н\.б|б|у|о|ж|с|п|бол|ув|ск)\.?$/i;
+const TOT=/итог|средн|барлығы|орташа|всего|қорытынды|жиыны/i;
+const SKIP=/сор|соч|бжб|тжб|итог|қорытынды|четверт|тоқсан|жиынтық|суммат|орташа|средн|№|номер|^n$|^p$/i;
+const L2=c=>{let s='';c++;while(c>0){const m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=Math.floor((c-1)/26)}return s};
+const nameLike=s=>/^[A-ZА-ЯЁӘІҢҒҮҰҚӨҺ][a-zа-яёәіңғүұқөһ'’-]+\s+[A-ZА-ЯЁӘІҢҒҮҰҚӨҺ]/u.test(String(s||'').trim());
+function clsFrom(t){const m=String(t||'').toUpperCase().match(/(?:^|[^\d])(1[01]|[1-9])\s*[-–«"“'(\s]?\s*([А-ЯӘІҢҒҮҰҚӨҺA-Z])(?=[»"”')\s_.,-]|$)/u);return m?m[1]+m[2]:''}
+function fillMon(rows,r){const out=[];if(r<0||!rows[r])return out;let cur=0;const n=Math.max(...rows.slice(0,30).map(x=>x.length));for(let c=0;c<n;c++){const m=monthOf(rows[r][c]);if(m)cur=m;out[c]=cur}return out}
+function cellMark(v){if(typeof v==='number')return{v};const s=String(v??'').trim().replace(',','.');if(!s)return null;
+ if(ABS.test(s))return{a:s.toLowerCase().replace('.','')};let m=s.match(/^(\d+(?:\.\d+)?)/);if(m)return{v:+m[1]};return null}
+
+function analyze(rows,meta,opt={}){
+ rows=rows.map(r=>Array.isArray(r)?r:[]);
+ const R={file:meta.file,sheet:meta.sheet,rows,cls:'',subj:'',kind:null,st:[],dates:[],scale:null,codes:{},hdr:0,nc:0,err:''};
+ const top=rows.slice(0,8).flat().map(x=>String(x??'')).join(' ');
+ R.cls=normCls(clsFrom(meta.sheet)||clsFrom(meta.file)||clsFrom(top));
+ R.subj=meta.sheet&&!/^(sheet|лист|парақ)\s*\d*$/i.test(meta.sheet)?meta.sheet:meta.file.replace(/\.[^.]+$/,'');
+ // manual template
+ const h0=(rows[0]||[]).map(x=>String(x).toLowerCase());
+ if(col(h0,['апта','недел'])>=0&&col(h0,['сынып','класс'])>=0){
+  const ci={c:col(h0,['сынып','класс']),n:col(h0,['код','аты','имя','фио']),w:col(h0,['апта','недел']),g:col(h0,['баға','оцен']),a:col(h0,['жіберіл','пропуск'])};
+  if(ci.n<0){R.err='«Аты-жөні» бағаны табылмады';return R}
+  R.kind='manual';const by={};
+  for(const r of rows.slice(1)){const nm=String(r[ci.n]||'').trim();if(!nm)continue;const c=normCls(r[ci.c]);const k=c+'|'+nkey(nm);
+   by[k]=by[k]||{name:nm,key:nkey(nm),cls:c,per:{}};const w=String(r[ci.w]).trim();let g=parseFloat(String(r[ci.g]??'').replace(',','.'));if(!isNaN(g))g=g<=5?g*20:g<=10?g*10:g;else g=null;
+   const a=parseInt(r[ci.a]);by[k].per[w]={g,a:isNaN(a)?null:a}}
+  R.st=Object.values(by);R.periods=[...new Set(rows.slice(1).map(r=>String(r[ci.w]).trim()).filter(Boolean))];R.cls=[...new Set(R.st.map(s=>s.cls))].join(', ');return R}
+ // header row
+ let best=-1,bs=-1;
+ const lim=Math.min(rows.length,25);
+ for(let r=0;r<lim;r++){if(opt.hdr!=null&&r!==opt.hdr)continue;const ma=fillMon(rows,r-1),mb=fillMon(rows,r-2);let sc=0;
+  (rows[r]||[]).forEach((v,c)=>{if(hdrDate(v,ma[c]||mb[c]))sc++});if((rows[r]||[]).some(x=>HN.test(String(x))))sc+=3;if(sc>bs){bs=sc;best=r}}
+ R.hdr=best<0?0:best;const hr=R.hdr;const hrow=rows[hr]||[];
+ const ma=fillMon(rows,hr-1),mb=fillMon(rows,hr-2);
+ // name column
+ let nc=opt.nc;if(nc==null){nc=hrow.findIndex(x=>HN.test(String(x)));
+  if(nc<0){let bc=-1,bn=0;const w=Math.max(0,...rows.map(r=>r.length));for(let c=0;c<w;c++){const n=rows.slice(hr+1).filter(r=>nameLike(r[c])).length;if(n>bn){bn=n;bc=c}}nc=bc}}
+ R.nc=nc;if(nc<0){R.err='Аты-жөні бағаны табылмады. «Қолмен баптау» бөлімінде көрсетіңіз.';return R}
+ const dcols=[];hrow.forEach((v,c)=>{if(c===nc)return;const d=hdrDate(v,ma[c]||mb[c]);if(d)dcols.push([c,d])});
+ const srows=rows.slice(hr+1).filter(r=>{const n=String(r[nc]??'').trim();return n.length>=3&&/[A-Za-zА-Яа-яЁёӘәІіҢңҒғҮүҰұҚқӨөҺһ]{2}/.test(n)&&!TOT.test(n)});
+ if(!srows.length){R.err='Оқушылар жолдары табылмады.';return R}
+ if(dcols.length>=2){
+  R.kind='journal';const marks=[];
+  R.st=srows.map(r=>{const by={};for(const [c,d] of dcols){const m=cellMark(r[c]);if(!m)continue;by[d]=by[d]||{g:[],a:0};if(m.a){by[d].a++;R.codes[m.a]=(R.codes[m.a]||0)+1}else{by[d].g.push(m.v);marks.push(m.v)}}return{name:String(r[nc]).trim(),key:nkey(r[nc]),by}});
+  const mx=Math.max(0,...marks);R.scale=mx<=5?5:mx<=10?10:100;
+  for(const s of R.st)for(const d in s.by)s.by[d].g=s.by[d].g.map(v=>Math.min(100,v/R.scale*100));
+  R.dates=[...new Set(dcols.map(x=>x[1]))].sort();
+ }else{
+  R.kind='snapshot';R.label=R.subj;
+  const w=Math.max(...srows.map(r=>r.length));const gcols=[],acol=[];
+  for(let c=0;c<w;c++){if(c===nc)continue;const h=String(hrow[c]??'');const nums=srows.map(r=>cellMark(r[c])).filter(x=>x&&x.v!=null);
+   if(/пропуск|жіберіл|н\/б|қатыспа|отсутств|пропущ/i.test(h)){acol.push(c);continue}
+   if(SKIP.test(h)&&!/тоқсан|четверт/i.test(h))continue;if(nums.length>=srows.length*.5)gcols.push([c,Math.max(...nums.map(x=>x.v))])}
+  if(!gcols.length&&!acol.length){R.err='Бағалар бағаны табылмады.';return R}
+  R.scale=gcols.length?Math.max(...gcols.map(x=>x[1]))<=5?5:Math.max(...gcols.map(x=>x[1]))<=10?10:100:null;
+  R.st=srows.map(r=>{const g=avg(gcols.map(([c,mx])=>{const m=cellMark(r[c]);return m&&m.v!=null?Math.min(100,m.v/(mx<=5?5:mx<=10?10:100)*100):null}));
+   const a=acol.length?acol.reduce((s,c)=>s+(parseInt(r[c])||0),0):null;return{name:String(r[nc]).trim(),key:nkey(r[nc]),g,a}});
+ }
+ return R}
+
+let XL=null;
+function loadXL(){if(XL)return XL;XL=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{XL=null;no(new Error('Excel оқитын кітапхана жүктелмеді. Интернетті тексеріңіз немесе файлды CSV ретінде сақтаңыз.'))};document.head.appendChild(s)});return XL}
+async function readFile(f){
+ if(/\.csv$/i.test(f.name)){return[{sheet:'',rows:parseCSV(await f.text())}]}
+ const X=await loadXL();const wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+ return wb.SheetNames.map(n=>({sheet:n,rows:X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}));
+}
+
+/* BUILD */
+let S;
+function rosterFind(cls,key){return L.roster.find(r=>normCls(r.cls)===normCls(cls)&&nkey(r.name)===key)}
+function ensureRoster(cls,name){let r=rosterFind(cls,nkey(name));if(!r){r={id:'r'+(++uid),cls:normCls(cls),name:String(name).trim(),code:newCode(cls,usedCodes())};L.roster.push(r)}return r}
+function buildReal(){
+ const S={students:[],days:[],weeks:[],mood:{},abs:{},grd:{},pulse:{},box:[],staff:[],sample:false};
+ const cm={};
+ for(const r of L.roster){S.students.push({id:r.id,cls:r.cls,name:r.name,code:r.code});S.mood[r.id]={};for(const c of [r.code,...(r.old||[])])cm[c.toUpperCase()]=r.id}
+ if(L.csv1){try{
+  const rows=parseCSV(L.csv1);const h=rows.shift()||[];
+  const ci={t:col(h,['уақыт','timestamp','отметка','дата','күн']),c:col(h,['сынып','класс']),n:col(h,['код','code']),m:col(h,['көңіл','настроен','mood']),w:col(h,['сезім','чувств']),r:col(h,['себеп','причин']),h:col(h,['психолог']),a:col(h,['ересек','взросл']),u:col(h,['ренжіт','обиж','буллинг'])};
+  if(ci.n<0||ci.m<0)throw new Error('«Код» және «Көңіл-күй» бағандары міндетті.');
+  const dset=new Set();const sp=v=>String(v||'').split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean);
+  for(const r of rows){const m=parseInt((String(r[ci.m]||'')).match(/[1-5]/)?.[0]);if(!m)continue;const d=ci.t>=0?pDate(r[ci.t]):TODAY;if(!d)continue;
+   const code=String(r[ci.n]||'').trim().toUpperCase().replace(/\s/g,'');if(!code)continue;let id=cm[code];
+   if(!id){id='c:'+code;cm[code]=id;S.students.push({id,cls:ci.c>=0&&r[ci.c]?normCls(r[ci.c]):(code.split('-')[0]||'?'),name:code+' (тізімде жоқ)',code});S.mood[id]={}}
+   dset.add(d);S.mood[id][d]={m,w:ci.w>=0?sp(r[ci.w]):[],rs:ci.r>=0?sp(r[ci.r]):[],h:ci.h>=0&&yes(r[ci.h])};
+   const p=S.pulse[id]||{};if(ci.a>=0&&(yes(r[ci.a])||no(r[ci.a])))p.adult=yes(r[ci.a]);if(ci.u>=0&&(yes(r[ci.u])||no(r[ci.u])))p.hurt=yes(r[ci.u]);S.pulse[id]=p}
+  S.days=[...dset].sort().slice(-15);L.err=null}catch(e){L.err=e.message}}
+ if(!S.days.length)S.days=schoolDays(15);
+ // grades
+ const acc={};const jw=new Set(),sp=[];
+ const put=(id,p,g,a)=>{acc[id]=acc[id]||{};const o=acc[id][p]=acc[id][p]||{g:[],a:null};if(g!=null)o.g.push(...(Array.isArray(g)?g:[g]));if(a!=null)o.a=(o.a||0)+a};
+ for(const f of L.gfiles){
+  if(f.kind==='journal'){for(const s of f.st){const r=rosterFind(f.cls,s.key);if(!r)continue;for(const d in s.by){const w=weekKey(d);jw.add(w);put(r.id,w,s.by[d].g,s.by[d].a)}}}
+  else if(f.kind==='snapshot'){if(!sp.includes(f.label))sp.push(f.label);for(const s of f.st){const r=rosterFind(f.cls,s.key);if(r)put(r.id,'P:'+f.label,s.g,s.a)}}
+  else if(f.kind==='manual'){for(const w of f.periods)if(!sp.includes(w))sp.push(w);for(const s of f.st){const r=rosterFind(s.cls,s.key);if(!r)continue;for(const w in s.per)put(r.id,'P:'+w,s.per[w].g,s.per[w].a)}}
+ }
+ let per;if(jw.size){per=[...jw].sort().slice(-3);S.weeks=per.map(w=>dm(w)+' аптасы')}else{per=sp.slice(-3).map(x=>'P:'+x);S.weeks=sp.slice(-3)}
+ for(const id in acc){S.grd[id]=per.map(p=>{const v=avg(acc[id][p]?.g||[]);return v==null?null:Math.round(v)});S.abs[id]=per.map(p=>acc[id][p]?acc[id][p].a??(jw.size?0:null):null)}
+ if(L.csvS){try{const rows=parseCSV(L.csvS);const h=rows.shift()||[];const ci={t:col(h,['уақыт','timestamp','отметка']),a:col(h,['шарша','устал']),b:col(h,['жүкте','нагруз']),c:col(h,['қанағат','удовлет'])};
+  for(const r of rows){const g=i=>parseInt(String(r[i]||'').match(/[1-5]/)?.[0]);const o={d:ci.t>=0?pDate(r[ci.t])||TODAY:TODAY,a:g(ci.a),b:g(ci.b),c:g(ci.c)};if(o.a&&o.b&&o.c)S.staff.push(o)}}catch(e){}}
+ return S}
+function build(){
+ S=L.view==='real'?buildReal():gen();
+ for(const a of L.add){if(!S.mood[a.id])continue;S.mood[a.id][a.d]={m:a.m,w:a.w,rs:a.rs,h:a.h};if(!S.days.includes(a.d)){S.days.push(a.d);S.days.sort();if(S.days.length>15)S.days.shift()}}
+ for(const id in L.pulse)if(S.mood[id])S.pulse[id]={...(S.pulse[id]||{}),...L.pulse[id]};
+ S.box=[...S.box,...L.box].sort((a,b)=>b.d.localeCompare(a.d));
+ S.staff=[...(S.staff||[]),...L.staff];
+ if(S.sample&&!L.seeded){L.seeded=1;const reds=S.students.filter(s=>sig(s.id).lvl===2).slice(0,2);
+  reds.forEach((s,i)=>{L.acts[s.id]=[{t:ACTS[i?2:0],who:i?'Сынып жетекшісі':'Психолог',due:S.days.at(-1),note:'',done:false}]});save()}
+}
+
+function sig(id){
+ const md=S.mood[id]||{};const dd=S.days.filter(d=>md[d]);const v=dd.map(d=>md[d].m);
+ const l5d=S.days.slice(-5).filter(d=>md[d]);
+ const ra=avg(v.slice(-3)),pa=avg(v.slice(0,-5)),l5=avg(l5d.map(d=>md[d].m));
+ const help=l5d.some(d=>md[d].h);
+ const mood=v.length>=2&&ra!=null&&(ra<=2.2||(pa!=null&&pa-ra>=1.2&&ra<3.4));
+ const severe=l5d.length>=3&&l5<=1.7;
+ const a=S.abs[id],al=a?a.at(-1):null;const absS=al!=null&&al>=3;
+ const g=S.grd[id];let gd=null;if(g&&g.at(-1)!=null){const p=avg(g.slice(0,-1));if(p!=null)gd=g.at(-1)-p}
+ const grdS=gd!=null&&gd<=-10;
+ const srcs=1+(al!=null)+(gd!=null);
+ const cnt=mood+absS+grdS;
+ const p=S.pulse[id]||{};
+ let lvl=(help||severe||(cnt===3))?2:(cnt===2||(srcs===1&&mood))?1:0;
+ if(p.hurt&&lvl<1)lvl=1;
+ const up=lvl===0&&((pa!=null&&ra!=null&&ra-pa>=1)||(gd!=null&&gd>=8));
+ return{lvl,mood,absS,grdS,help,severe,cnt,ra,pa,gd,al,noAdult:p.adult===false,hurt:p.hurt===true,up,n:v.length};
+}
+function why(s){const o=[];
+ if(s.help)o.push('көмек сұрады');if(s.severe)o.push('5 күн бойы көңіл-күйі өте төмен');
+ else if(s.mood)o.push(s.pa!=null&&s.pa-s.ra>=1.2?`көңіл-күйі төмендеді (${f1(s.pa)} → ${f1(s.ra)})`:`көңіл-күйі төмен (${f1(s.ra)})`);
+ if(s.absS)o.push(`соңғы аптада ${s.al} сабақ жіберді`);if(s.grdS)o.push(`үлгерімі ${Math.round(-s.gd)} пунктке төмендеді`);
+ if(s.hurt)o.push('біреу әдейі ренжітті деп белгіледі');return o.join(' · ')}
+function astat(id){const a=L.acts[id]||[];if(!a.length)return['Әрекет жоқ','no'];const open=a.filter(x=>!x.done);
+ return open.length?[`Жоспарланды · ${dm(open.map(x=>x.due).sort()[0])}`,'']:['Орындалды','']}
+
+/* PANEL */
+let QF='all';
+function panel(){
+ const real=!S.sample;const hasMood=S.students.some(s=>Object.keys(S.mood[s.id]||{}).length);
+ $('#pempty').hidden=!(real&&(!S.students.length||!hasMood));
+ $('#mode').textContent=(S.sample?'Үлгі деректер: 14 сынып, 294 ойдан жасалған оқушы, соңғы 15 оқу күні.':`Нақты деректер: ${S.students.length} оқушы, ${L.gfiles.length} журнал файлы.`)+(L.err?' Жүктеу қатесі: '+L.err:'');
+ const last=S.days.at(-1);const all=S.students.map(s=>({s,g:sig(s.id)}));
+ const cnt=[0,0,0];all.forEach(x=>cnt[x.g.lvl]++);const N=all.length;
+ const part=S.students.filter(s=>S.mood[s.id]?.[last]).length;
+ const helpN=all.filter(x=>x.g.help).length,noad=all.filter(x=>x.g.noAdult),noact=all.filter(x=>x.g.lvl>0&&!(L.acts[x.s.id]||[]).some(a=>!a.done)).length;
+ const pc=v=>N?Math.round(v/N*100)+'%':'0%';
+ $('#kpis').innerHTML=[
+  ['',`${part}/${N}`,`${dm(last)} күні белгі қойды`],
+  ['g',cnt[0],`жасыл · ${pc(cnt[0])}`],['y',cnt[1],`сары · ${pc(cnt[1])}`],['r',cnt[2],`қызыл · ${pc(cnt[2])}`],
+  ['r',helpN,'көмек сұрады'],['y',noact,'әрекетсіз сигнал']].map(k=>`<div class="kpi ${k[0]}"><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+ const q=($('#qs').value||'').toLowerCase();
+ let list=all.filter(x=>x.g.lvl>0);
+ if(QF==='1'||QF==='2')list=list.filter(x=>x.g.lvl==QF);
+ if(QF==='noact')list=list.filter(x=>!(L.acts[x.s.id]||[]).some(a=>!a.done));
+ if(q)list=list.filter(x=>(x.s.name+' '+x.s.cls).toLowerCase().includes(q));
+ list.sort((a,b)=>b.g.lvl-a.g.lvl||b.g.help-a.g.help||b.g.cnt-a.g.cnt||(a.g.ra??9)-(b.g.ra??9));
+ $('#queue').innerHTML=list.length?list.map(({s,g})=>{const [st,c]=astat(s.id);return `<button class="row" data-id="${esc(s.id)}"><span class="dot l${g.lvl}" aria-label="${g.lvl==2?'қызыл':'сары'}"></span><span><b>${esc(s.name)}</b> <span style="color:var(--mute)">${esc(s.cls)}</span><small>${esc(why(g))}</small></span><span class="side"><span class="pips"><i class="${g.mood||g.severe?'on':''}">Көңіл</i><i class="${g.absS?'on':''}">Қатысу</i><i class="${g.grdS?'on':''}">Баға</i></span><span class="st ${c}">${st}</span></span></button>`}).join(''):'<p class="empty">Бұл сүзгі бойынша оқушы жоқ.</p>';
+ const cls=[...new Set(S.students.map(s=>s.cls))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));const d10=S.days.slice(-10);
+ $('#heat').innerHTML=`<tr><th>Сынып</th>${d10.map(d=>`<th>${WD[sd(d).getDay()]}<br>${dm(d).slice(0,2)}</th>`).join('')}</tr>`+cls.map(c=>{const st=S.students.filter(s=>s.cls===c);
+  return `<tr><th>${esc(c)}</th>${d10.map(d=>{const v=st.map(s=>S.mood[s.id]?.[d]?.m).filter(Boolean);const a=avg(v);
+   return a==null?'<td style="background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)"></td>':`<td style="background:${mcol(a)}" title="${esc(c)} · ${dm(d)}: ${a.toFixed(1)} (${v.length} жауап)">${a.toFixed(1)}</td>`}).join('')}</tr>`}).join('');
+ $('#box').innerHTML=S.box.length?S.box.slice(0,8).map(b=>`<div class="msg ${L.read[b.id]?'read':''}"><small>${dm(b.d)} · анонимді</small>${esc(b.t)}<br><button class="link" data-read="${esc(b.id)}">${L.read[b.id]?'Оқылмаған деп белгілеу':'Оқылды'}</button></div>`).join(''):'<p class="empty">Хат жоқ.</p>';
+ $('#noad').innerHTML=noad.length?noad.map(x=>`<button class="row" data-id="${esc(x.s.id)}" style="min-height:44px;padding:8px 4px"><span class="dot l${x.g.lvl}"></span><span><b>${esc(x.s.name)}</b> <span style="color:var(--mute)">${esc(x.s.cls)}</span></span><span class="st">${(L.acts[x.s.id]||[]).some(a=>a.t.startsWith('Тәлімгер'))?'Тәлімгер бар':'Тәлімгер жоқ'}</span></button>`).join(''):'<p class="empty">Ешкім «жоқ» деп жауап бермеді.</p>';
+ const up=all.filter(x=>x.g.up);
+ $('#up').innerHTML=up.length?up.slice(0,12).map(x=>`<button class="row" data-id="${esc(x.s.id)}" style="min-height:44px;padding:8px 4px"><span class="dot"></span><span><b>${esc(x.s.name)}</b> <span style="color:var(--mute)">${esc(x.s.cls)}</span><small>${x.g.pa!=null&&x.g.ra-x.g.pa>=1?`көңіл-күйі ${f1(x.g.pa)} → ${f1(x.g.ra)}`:''}${x.g.gd!=null&&x.g.gd>=8?` үлгерімі +${Math.round(x.g.gd)} пункт`:''}</small></span><span></span></button>`).join(''):'<p class="empty">Әзірге жоқ.</p>';
+}
+
+/* DETAIL */
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+function open(id){
+ const s=S.students.find(x=>x.id===id);if(!s)return;const g=sig(id);const md=S.mood[id]||{};
+ const bars=S.days.map(d=>md[d]?`<div style="height:${md[d].m*20}%;background:${mcol(md[d].m)}" title="${dm(d)}: ${md[d].m}${md[d].h?' · көмек сұрады':''}"></div>`:'<div class="miss" title="жауап жоқ"></div>').join('');
+ const lastE=S.days.filter(d=>md[d]).slice(-4).reverse();
+ const a=S.abs[id],gr=S.grd[id],p=S.pulse[id]||{};
+ const acts=L.acts[id]||[];
+ $('#dlgc').innerHTML=`<div class="dh"><div><h3>${esc(s.name)}</h3><div>${esc(s.cls)} сынып${s.code?' · код '+esc(s.code):''} · <b>${['Жасыл','Сары','Қызыл'][g.lvl]}</b>${g.lvl?' · '+esc(why(g)):''}</div></div><button id="dx">Жабу</button></div>
+ <div class="db">
+  <h3>Көңіл-күй, соңғы ${S.days.length} оқу күні</h3>
+  <div class="bars">${bars}</div><div class="blab">${S.days.map((d,i)=>`<span>${i%2?'':dm(d).slice(0,2)}</span>`).join('')}</div>
+  <div class="two" style="margin-top:16px">
+   <div><h3>Соңғы белгілер</h3>${lastE.length?lastE.map(d=>`<div style="margin-bottom:6px"><b>${dm(d)}</b> · ${FACE[md[d].m]}${md[d].w?.length?' · '+esc(md[d].w.join(', ')):''}${md[d].rs?.length?' <span style="color:var(--mute)">(себебі: '+esc(md[d].rs.join(', '))+')</span>':''}${md[d].h?' <span class="warn">· көмек сұрады</span>':''}</div>`).join(''):'<p class="empty">Белгі жоқ</p>'}</div>
+   <div><h3>Қатысу мен үлгерім</h3>${a||gr?`<table class="t"><tr><th>Кезең</th><th>Жіберді</th><th>Үлгерім, %</th></tr>${S.weeks.map((w,i)=>`<tr><td>${esc(w)}</td><td>${a?.[i]??'—'}</td><td>${gr?.[i]??'—'}</td></tr>`).join('')}</table>`:'<p class="empty">Журнал жүктелмеген</p>'}
+   <p style="margin-top:10px">Сенімді ересек: <b>${p.adult===false?'<span class="warn">жоқ</span>':p.adult?'бар':'—'}</b><br>Біреу әдейі ренжітті ме: <b>${p.hurt?'<span class="warn">иә</span>':p.hurt===false?'жоқ':'—'}</b></p></div>
+  </div>
+  <h3 style="margin-top:20px">Әрекет жоспары</h3>
+  <div id="al">${acts.length?acts.map((x,i)=>`<div class="act ${x.done?'done':''}"><input type="checkbox" data-done="${i}" ${x.done?'checked':''} aria-label="Орындалды" style="width:24px;height:24px;min-height:0"><span><b>${esc(x.t)}</b><br><small style="color:var(--mute)">${esc(x.who)} · мерзімі ${dm(x.due)}${x.note?' · '+esc(x.note):''}</small></span><button class="link" data-del="${i}">Өшіру</button></div>`).join(''):'<p class="warn">Әрекет әлі жоспарланбаған.</p>'}</div>
+  <div class="two">
+   <div><label for="at">Әрекет</label><select id="at">${ACTS.map(x=>`<option>${x}</option>`).join('')}</select></div>
+   <div><label for="aw">Жауапты</label><input id="aw" value="Психолог"></div>
+   <div><label for="ad">Мерзімі</label><input id="ad" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+(g.lvl===2?0:2));return ds(d)})()}"></div>
+   <div><label for="an">Ескертпе</label><input id="an" placeholder="міндетті емес"></div>
+  </div>
+  <button class="pri" id="aa" style="margin-top:12px">Әрекетті қосу</button>
+  <h3 style="margin-top:22px">Сынып жетекшісіне хабар</h3>
+  <p class="note" style="margin-bottom:6px">Хабарда баланың көңіл-күй белгілері мен себептері көрсетілмейді. «Жіберу» батырмасын басқанда хабар сақталады және көшіріледі, оны WhatsApp-қа қоюға болады.</p>
+  <textarea id="nt">${esc(s.name)} оқушысына осы аптада ерекше назар аударыңызшы. Мүмкіндік болса, менімен 10 минут ақылдасайық.</textarea>
+  <button id="ns" style="margin-top:8px">Жіберу</button> <span id="nok" class="ok" hidden></span>
+ </div>`;
+ const d=$('#dlg');if(!d.open)d.showModal();
+ $('#dx').onclick=()=>d.close();
+ $('#aa').onclick=()=>{(L.acts[id]=L.acts[id]||[]).push({t:$('#at').value,who:$('#aw').value||'—',due:$('#ad').value||TODAY,note:$('#an').value,done:false});save();open(id);panel()};
+ $('#al').onclick=e=>{const t=e.target;if(t.dataset.del!=null){L.acts[id].splice(+t.dataset.del,1);save();open(id);panel()}};
+ $('#al').onchange=e=>{const t=e.target;if(t.dataset.done!=null){L.acts[id][+t.dataset.done].done=t.checked;save();open(id);panel()}};
+ $('#ns').onclick=async()=>{const t=$('#nt').value.trim();if(!t)return;L.notes.push({cls:s.cls,d:TODAY,t});save();const c=await copyText(t);const n=$('#nok');n.hidden=false;n.textContent=c?'Сақталды және көшірілді':'Сақталды';teacher()};
+}
+
+/* STUDENT */
+let ST={m:0,w:[],rs:[],h:false,adult:null,hurt:null,done:false};
+const resetST=()=>{ST={m:0,w:[],rs:[],h:false,adult:null,hurt:null,done:false}};
+function face(m){const c=mcol(m),y=m>=3?25:28,k=[0,-6,-3,0,4,7][m];return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${c}"/><circle cx="14" cy="16" r="2.4" fill="#111"/><circle cx="26" cy="16" r="2.4" fill="#111"/><path d="M12 ${y} Q20 ${y+k} 28 ${y}" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`}
+const classList=()=>[...new Set(S.students.map(s=>s.cls))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+function fillCls(sel){const cls=classList();const cur=cls.includes(sel.value)?sel.value:(cls[7]||cls[0]||'');sel.innerHTML=cls.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');}
+function stuSel(){fillCls($('#sc'));const sn=$('#sn');const prev=sn.value;sn.innerHTML=S.students.filter(s=>s.cls===$('#sc').value).map(s=>`<option value="${esc(s.id)}" ${s.id===prev?'selected':''}>${esc(s.name)}</option>`).join('')}
+function student(){
+ const id=$('#sn').value;const s=S.students.find(x=>x.id===id);const ph=$('#phone');
+ if(!s){ph.innerHTML='<p class="empty">Оқушы жоқ. Алдымен тізім жүктеңіз.</p>';return}
+ if(ST.done){const low=ST.m&&ST.m<=2;
+  ph.innerHTML=`<h3>Рақмет!</h3><p>Сенің белгіңді тек мектеп психологы көреді.${ST.h?' <b>Психолог бүгін сенімен байланысады.</b>':''}</p>
+  ${low?`<p><b>Бір минут бірге тыныс алайық.</b> Шеңбер үлкейгенде дем ал, кішірейгенде дем шығар.</p><div class="breathe" role="img" aria-label="Тыныс алу шеңбері"></div>
+  <div class="hot">Қазір өте қиын болса, хабарлас:<br><b>150</b> балалар мен жасөспірімдерге арналған сенім телефоны (тегін, тәулік бойы)<br><b>112</b> шұғыл көмек</div>`:'<p>Жақсы күн өткізуіңе тілектеспін!</p>'}
+  <button style="margin-top:14px;width:100%" id="again">Қайта белгілеу</button>`;
+  $('#again').onclick=()=>{resetST();student()};return}
+ ph.innerHTML=`<p style="margin:0 0 4px;color:var(--mute)">${WD[new Date().getDay()]}, ${dm(TODAY)}${s.code?' · код '+esc(s.code):''}</p>
+ <h3>Бүгін көңіл-күйің қандай?</h3>
+ <div class="faces">${[1,2,3,4,5].map(m=>`<button data-m="${m}" aria-pressed="${ST.m===m}">${face(m)}<span>${FACE[m]}</span></button>`).join('')}</div>
+ ${ST.m?`<h3 style="margin-top:18px">Сезіміңді сөзбен ата (3-ке дейін)</h3><div class="chips">${WORDS[ST.m].map(w=>`<button data-w="${esc(w)}" aria-pressed="${ST.w.includes(w)}">${esc(w)}</button>`).join('')}</div>
+ <h3>Неге байланысты? <span style="font-weight:500;color:var(--mute);font-size:15px">міндетті емес</span></h3><div class="chips">${REASONS.map(r=>`<button data-r="${esc(r)}" aria-pressed="${ST.rs.includes(r)}">${esc(r)}</button>`).join('')}</div>
+ <label class="help"><input type="checkbox" id="hh" ${ST.h?'checked':''}> Психологпен сөйлескім келеді</label>
+ <h3 style="margin-top:18px">Апталық 2 сұрақ</h3>
+ <div class="q"><span>Мектепте қиын болса, сөйлесе алатын ересек адамың бар ма?</span><div class="chips">${['Иә','Жоқ'].map(v=>`<button data-a="${v}" aria-pressed="${ST.adult===(v==='Иә')}">${v}</button>`).join('')}</div></div>
+ <div class="q"><span>Осы аптада біреу сені әдейі ренжітті ме, мазақ етті ме?</span><div class="chips">${['Иә','Жоқ'].map(v=>`<button data-u="${v}" aria-pressed="${ST.hurt===(v==='Иә')}">${v}</button>`).join('')}</div></div>
+ <button class="pri" id="send" style="width:100%;margin-top:8px">Жіберу</button>`:''}`;
+}
+$('#phone').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.m){ST.m=+d.m;ST.w=[]}
+ else if(d.w){ST.w=ST.w.includes(d.w)?ST.w.filter(x=>x!==d.w):ST.w.length<3?[...ST.w,d.w]:ST.w}
+ else if(d.r){ST.rs=ST.rs.includes(d.r)?ST.rs.filter(x=>x!==d.r):[...ST.rs,d.r]}
+ else if(d.a){ST.adult=d.a==='Иә'}else if(d.u){ST.hurt=d.u==='Иә'}
+ else if(b.id==='send'){const id=$('#sn').value;ST.h=$('#hh').checked;
+  L.add=L.add.filter(x=>!(x.id===id&&x.d===TODAY));L.add.push({id,d:TODAY,m:ST.m,w:ST.w,rs:ST.rs,h:ST.h});
+  if(ST.adult!=null||ST.hurt!=null){L.pulse[id]={...(L.pulse[id]||{})};if(ST.adult!=null)L.pulse[id].adult=ST.adult;if(ST.hurt!=null)L.pulse[id].hurt=ST.hurt}
+  save();build();panel();teacher();ST.done=true}
+ else return;student()};
+$('#phone').onchange=e=>{if(e.target.id==='hh')ST.h=e.target.checked};
+$('#sc').onchange=()=>{$('#sn').value='';stuSel();resetST();student()};
+$('#sn').onchange=()=>{resetST();student()};
+$('#boxs').onclick=()=>{const t=$('#boxt').value.trim();if(!t)return;L.box.push({id:'u'+Date.now(),d:TODAY,t});save();build();panel();$('#boxt').value='';$('#boxok').hidden=false};
+
+/* TEACHER */
+function tdata(){
+ const st=S.students.filter(s=>s.cls===$('#tc').value);const d10=S.days.slice(-10);
+ const per=d10.map(d=>{const v=st.map(s=>S.mood[s.id]?.[d]?.m).filter(Boolean);return{d,n:v.length,a:v.length>=5?avg(v):null}});
+ return{st,per,l5:avg(per.slice(-5).map(x=>x.a)),p5:avg(per.slice(0,5).map(x=>x.a))}}
+const gdiff=id=>{const g=S.grd[id];if(g&&g.at(-1)!=null){const p=avg(g.slice(0,-1));if(p!=null)return g.at(-1)-p}return null};
+function teacher(){
+ fillCls($('#tc'));const {st,per,l5,p5}=tdata();const last=per.at(-1);const drop=l5!=null&&p5!=null&&p5-l5>=.4;
+ $('#tk').innerHTML=[['',`${last?.n??0}/${st.length}`,`${last?dm(last.d):''} күні белгі қойды`],[drop?'r':'g',l5==null?'<5':l5.toFixed(1),'осы аптадағы орташа көңіл-күй'],['',p5==null?'<5':p5.toFixed(1),'алдыңғы аптада']].map(k=>`<div class="kpi ${k[0]}"><b>${k[1]}</b><span>${k[2]}</span></div>`).join('')+(drop?'<p class="warn" style="grid-column:1/-1;margin:0">Сыныпта көңіл-күй төмендеді. Психологпен ақылдасып, сынып сағатын өткізуді ұсынамыз.</p>':'');
+ $('#tb').innerHTML=per.map(x=>x.a==null?'<div class="miss" title="5-тен аз жауап"></div>':`<div style="height:${x.a*20}%;background:${mcol(x.a)}" title="${dm(x.d)}: ${x.a.toFixed(1)}"></div>`).join('');
+ $('#tbl').innerHTML=per.map(x=>`<span>${dm(x.d).slice(0,2)}</span>`).join('');
+ const arr=v=>v==null?'':v<=-10?' <span class="warn">↓</span>':v>=8?' <span class="ok">↑</span>':'';
+ $('#tt').innerHTML=`<tr><th>Оқушы</th><th>Жіберген сабақ (соңғы кезең)</th><th>Үлгерім, %</th></tr>`+st.map(s=>{const a=S.abs[s.id],g=S.grd[s.id];
+  return `<tr><td>${esc(s.name)}</td><td>${a?.at(-1)??'—'}${a?.at(-1)>=3?' <span class="warn">↑</span>':''}</td><td>${g?.at(-1)??'—'}${arr(gdiff(s.id))}</td></tr>`}).join('');
+ const ns=L.notes.filter(n=>n.cls===$('#tc').value).reverse();
+ $('#tn').innerHTML=ns.length?ns.map(n=>`<div class="msg"><small>${dm(n.d)} · психолог</small>${esc(n.t)}</div>`).join(''):'<p class="empty">Хабар жоқ. Психолог оқушы карточкасынан хабар жібере алады.</p>';
+}
+$('#tc').onchange=teacher;
+$('#tcopy').onclick=async()=>{const c=$('#tc').value;const {st,per,l5,p5}=tdata();const last=per.at(-1);
+ const ab=st.filter(s=>S.abs[s.id]?.at(-1)>=3).map(s=>s.name);const gd=st.filter(s=>(gdiff(s.id)??0)<=-10).map(s=>s.name);
+ const ns=L.notes.filter(n=>n.cls===c).slice(-3).map(n=>'• '+n.t);
+ const t=[`${c} сыныбы: апталық есеп (${dm(TODAY)})`,`Белгі қойғандар: ${last?.n??0}/${st.length}`,`Сыныптың орташа көңіл-күйі: осы апта ${l5==null?'жауап аз':l5.toFixed(1)}, алдыңғы апта ${p5==null?'жауап аз':p5.toFixed(1)} (5 баллдық шкала)`,
+  ab.length?`3 және одан көп сабақ жібергендер: ${ab.join(', ')}`:'',gd.length?`Үлгерімі төмендегендер: ${gd.join(', ')}`:'',ns.length?'Психологтың хабарлары:\n'+ns.join('\n'):'','Оқушылардың жеке эмоциялық белгілері құпия және бұл есепке кірмейді.'].filter(Boolean).join('\n');
+ const ok=await copyText(t);const el=$('#tcok');el.hidden=false;el.textContent=ok?'Есеп көшірілді. WhatsApp-қа қоюға болады.':'Көшіру мүмкін болмады.'};
+
+/* STAFF */
+const SQ=[['a','Осы аптада қаншалықты шаршадыңыз?','мүлдем жоқ','өте қатты'],['b','Жұмыс жүктемесі қаншалықты ауыр болды?','жеңіл','өте ауыр'],['c','Жұмысыңыздан қаншалықты қанағат алдыңыз?','мүлдем жоқ','толық']];
+let SA={};
+function staff(){
+ $('#sf').innerHTML=SQ.map(([k,q,lo,hi])=>`<div class="q" style="margin-bottom:10px"><span><b>${q}</b></span><div class="chips" style="margin:0">${[1,2,3,4,5].map(v=>`<button data-k="${k}" data-v="${v}" aria-pressed="${SA[k]===v}" style="min-width:44px">${v}</button>`).join('')}</div><small style="color:var(--mute)">1: ${lo} · 5: ${hi}</small></div>`).join('');
+ const wk=weekKey(TODAY);const rs=S.staff.filter(x=>weekKey(x.d)===wk);
+ if(rs.length<5){$('#sr').innerHTML=`<p class="panel">Осы аптада ${rs.length} жауап бар. Анонимдікті сақтау үшін нәтиже кемінде 5 жауап жиналғанда көрсетіледі.</p>`;return}
+ $('#sr').innerHTML=`<p class="note">${rs.length} анонимді жауап${S.sample?' (үлгі деректер)':''}</p>`+SQ.map(([k,q])=>{const v=rs.map(x=>x[k]);const a=avg(v);const dist=[1,2,3,4,5].map(i=>v.filter(x=>x===i).length);const mx=Math.max(...dist,1);
+  const bad=k==='c'?a<=2.6:a>=3.6;
+  return `<div class="panel"><h3>${q}</h3><p style="margin:0 0 8px">Орташа: <b class="${bad?'warn':'ok'}">${a.toFixed(1)}</b> / 5</p>${dist.map((n,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="width:14px">${i+1}</span><span style="height:14px;border-radius:7px;background:${k==='c'?mcol(i+1):mcol(5-i)};width:${n/mx*80}%"></span><span style="color:var(--mute);font-size:13px">${n}</span></div>`).join('')}</div>`}).join('')+(avg(rs.map(x=>x.a))>=3.6?'<p class="warn">Шаршау деңгейі жоғары. Ұжымға арналған қалпына келу сағатын немесе жүктемені қайта бөлуді әкімшілікпен талқылаңыз.</p>':'');
+}
+$('#sf').onclick=e=>{const b=e.target.closest('button');if(!b)return;SA[b.dataset.k]=+b.dataset.v;staff()};
+$('#ss').onclick=()=>{if(!SA.a||!SA.b||!SA.c)return;L.staff.push({d:TODAY,...SA});save();SA={};build();staff();$('#sok').hidden=false};
+
+/* ACCESS */
+const FSPEC=`Google Form: «Жан радары: күнделікті белгі»
+Баптаулар: email мекенжайларын жинамау; бір жауаппен шектемеу (форма күн сайын толтырылады).
+
+1. Код (қысқа жауап, міндетті)
+2. Бүгін көңіл-күйің қандай? (бір жауап, міндетті)
+   1 Өте нашар / 2 Нашар / 3 Орташа / 4 Жақсы / 5 Тамаша
+3. Сезіміңді сөзбен ата (бірнеше жауап, 3-ке дейін)
+   мұңды, жалғыз, қорқып тұрмын, ашулы, шаршадым, уайымдап жүрмін, мазасыз, тыныш, жай ғана, ойлы, жақсы, сенімді, ризамын, қуанышты, шабытты, бақытты
+4. Неге байланысты? (бірнеше жауап, міндетті емес)
+   сабақ, достар, үй, денсаулық, ұйқы, телефон/интернет, мұғалім, басқа
+5. Психологпен сөйлескім келеді (Иә / Жоқ)
+6. Мектепте қиын болса, сөйлесе алатын ересек адамың бар ма? (Иә / Жоқ, міндетті емес, дүйсенбі күндері)
+7. Осы аптада біреу сені әдейі ренжітті ме, мазақ етті ме? (Иә / Жоқ, міндетті емес)
+
+Форма жіберілгеннен кейінгі мәтін:
+«Рақмет! Сенің жауабыңды тек мектеп психологы көреді. Қазір өте қиын болса: 150 (тегін, тәулік бойы), 112.»
+
+Ұжым пульсі үшін бөлек форма (email жинамау, анонимді):
+1. Осы аптада қаншалықты шаршадыңыз? (1–5 шкала)
+2. Жұмыс жүктемесі қаншалықты ауыр болды? (1–5)
+3. Жұмысыңыздан қаншалықты қанағат алдыңыз? (1–5)`;
+$('#fspec').textContent=FSPEC;
+$('#fcp').onclick=async()=>{$('#fcp').textContent=await copyText(FSPEC)?'Көшірілді':'Мәтінді белгілеп, көшіріңіз'};
+$('#furl').value=L.furl||'';$('#surl').value=L.surl||'';
+const okForm=u=>/^https:\/\/docs\.google\.com\/forms\//.test(u||'');
+$('#usave').onclick=()=>{const u=$('#furl').value.trim(),s=$('#surl').value.trim();const st=$('#ust');
+ if(u&&!(okForm(u)&&u.includes('KOD'))){flash(st,'Сілтеме https://docs.google.com/forms/ деп басталып, ішінде KOD сөзі болуы керек. Алдын ала толтырылған сілтемені қайта алыңыз.',false);return}
+ if(s&&!okForm(s)&&!/^https:\/\/forms\.gle\//.test(s)){flash(st,'Ұжым формасының сілтемесі Google Forms сілтемесі болуы керек.',false);return}
+ L.furl=u;L.surl=s;save();flash(st,'Сақталды. QR-кодтар жаңартылды.');cards()};
+const formFor=code=>okForm(L.furl)?L.furl.replace('KOD',encodeURIComponent(code)):'https://docs.google.com/forms/d/e/ULGI/viewform?entry.1='+encodeURIComponent(code);
+const formBase=()=>okForm(L.furl)?L.furl.replace(/([?&])entry\.\d+=KOD&?/,'$1').replace(/[?&]$/,''):'https://docs.google.com/forms/d/e/ULGI/viewform';
+function qrSvg(t){try{if(typeof qrcode!=='function')throw 0;const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag(4,2)}catch(e){return '<div class="noqr">QR кітапханасы жүктелмеді</div>'}}
+const rosterView=()=>L.view==='real'?L.roster.map(r=>({id:r.id,cls:r.cls,name:r.name,code:r.code,old:r.old})):S.students;
+function access(){
+ const real=L.view==='real';const R=rosterView();
+ $('#rnote').textContent=real?'Тізім Білім Класс файлынан автоматты түрде жасалады. Код кездейсоқ таңбалардан тұрады. Карточка жоғалса, «Жаңа код» батырмасын басыңыз: ескі белгілер сақталады.':'Қазір үлгі режим қосулы, кодтар ойдан жасалған. Нақты тізім жасау үшін «Деректер» бөлімінде Білім Класс файлын жүктеңіз.';
+ $('#radd').hidden=!real;
+ const sel=$('#rc');const cls=[...new Set(R.map(r=>r.cls))].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));const cur=cls.includes(sel.value)?sel.value:cls[0]||'';
+ sel.innerHTML=cls.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+ const rs=R.filter(r=>r.cls===cur);$('#rcount').textContent=rs.length?`${rs.length} оқушы`:'';
+ $('#rt').innerHTML=rs.length?`<tr><th>Аты-жөні</th><th>Код</th>${real?'<th></th>':''}</tr>`+rs.map(r=>`<tr><td>${esc(r.name)}</td><td><b>${esc(r.code)}</b></td>${real?`<td><button class="link" data-nc="${esc(r.id)}">Жаңа код</button> · <button class="link" data-rd="${esc(r.id)}">Өшіру</button></td>`:''}</tr>`).join(''):'<tr><td class="empty">Тізім бос.</td></tr>';
+ cards()}
+function cards(){
+ const R=rosterView().filter(r=>r.cls===$('#rc').value);
+ $('#cards').innerHTML=(okForm(L.furl)?'':'<p class="warn" style="grid-column:1/-1;margin:0">Форма сілтемесі қойылмаған, сондықтан QR-кодтар үлгі ретінде ғана жасалды.</p>')+R.slice(0,12).map(r=>`<div class="card"><small>Жан радары · күнделікті белгі</small><div style="font-weight:600;margin-top:4px">${esc(r.name)}</div><small>${esc(r.cls)} сынып</small><div class="qr">${qrSvg(formFor(r.code))}</div><b>${esc(r.code)}</b><small>Камерамен сканерлеп, көңіл-күйіңді белгіле. Кодыңды ешкімге берме.</small></div>`).join('')+(R.length>12?`<p class="note" style="grid-column:1/-1">Тағы ${R.length-12} карточка жүктелетін файлда бар.</p>`:'');
+}
+$('#rc').onchange=access;
+$('#rt').onclick=e=>{const t=e.target;const id=t.dataset.nc||t.dataset.rd;if(!id)return;const i=L.roster.findIndex(r=>r.id===id);if(i<0)return;
+ if(t.dataset.nc){const r=L.roster[i];r.old=[...(r.old||[]),r.code];r.code=newCode(r.cls,usedCodes())}else L.roster.splice(i,1);
+ save();build();renderAll()};
+$('#rab').onclick=()=>{const c=normCls($('#rac').value);const names=$('#ran').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!c||!names.length)return;
+ names.forEach(n=>ensureRoster(c,n));L.view='real';save();$('#ran').value='';build();renderAll();$('#rc').value=c;access()};
+function cardsHTML(list){
+ const by={};list.forEach(r=>(by[r.cls]=by[r.cls]||[]).push(r));
+ const card=r=>`<div class="c"><div class="s">Жан радары · күнделікті белгі</div><div class="n">${esc(r.name)}</div><div class="s">${esc(r.cls)} сынып</div>${qrSvg(formFor(r.code))}<div class="k">${esc(r.code)}</div><div class="s">Камерамен сканерлеп, көңіл-күйіңді белгіле.<br>Кодыңды ешкімге берме.</div></div>`;
+ const poster=(t,sub,url)=>`<div class="p"><h1>${esc(t)}</h1><p>${esc(sub)}</p><div class="pq">${qrSvg(url)}</div><p class="s">Қиын болса: 150 (тегін, тәулік бойы) · 112</p></div>`;
+ return `<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>Жан радары: QR-карточкалар</title><style>@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;margin:10mm;color:#111}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.c{border:1px dashed #888;border-radius:4mm;padding:3mm;text-align:center;break-inside:avoid}.c svg{width:36mm;height:36mm}.k{font-size:17pt;font-weight:bold;letter-spacing:1px}.n{font-size:11pt;font-weight:bold;margin-top:1mm}.s{font-size:8pt;color:#444}h2{break-before:page;margin:0 0 4mm}h2:first-of-type{break-before:auto}.p{break-before:page;text-align:center;padding-top:20mm}.p h1{font-size:34pt;margin:0}.p p{font-size:16pt}.pq svg{width:120mm;height:120mm}.hint{font-size:10pt;color:#444}@media print{.hint{display:none}}</style></head><body><p class="hint">Басып шығару үшін Ctrl+P (Mac: Cmd+P) батырмасын басыңыз. Карточкаларды қиып, әр оқушыға жеке беріңіз.</p>`+
+  Object.keys(by).map(c=>`<h2>${esc(c)} сынып</h2><div class="g">${by[c].map(card).join('')}</div>`+poster(`${c} сынып: көңіл-күй белгісі`,'Карточкаң жоқ па? Осы QR-ды сканерлеп, кодыңды жаз.',formBase())).join('')+
+  (L.surl?poster('Ұжым пульсі','Аптасына бір рет, 3 сұрақ, толық анонимді.',L.surl):'')+`</body></html>`}
+let DLc=null;
+async function dl(name,data){const st=$('#dlst');if(!window.claude?.use){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:/\.csv$/.test(name)?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);flash(st,'Файл жүктелді.')}catch(e){flash(st,'Файлды сақтау мүмкін болмады.',false)}return}
+ try{DLc=DLc||await window.claude.use('downloads');if(!DLc){flash(st,'Бұл көріністе файл жүктеу мүмкін емес. Артефактіні claude.ai сайтында ашыңыз.',false);return}
+ await DLc.save({filename:name,data});flash(st,'Файл сақталды.')}catch(e){flash(st,e?.code==='declined'?'Жүктеуден бас тартылды.':'Файлды сақтау мүмкін болмады'+(e?.message?': '+e.message:'.'),false)}}
+$('#dlc').onclick=()=>{const c=$('#rc').value;const R=rosterView().filter(r=>r.cls===c);if(!R.length)return;dl(`QR-karta-${c}.html`,cardsHTML(R))};
+$('#dla').onclick=()=>{const R=rosterView();if(!R.length)return;dl('QR-kartalar-barlygy.html',cardsHTML([...R].sort((a,b)=>parseInt(a.cls)-parseInt(b.cls)||a.cls.localeCompare(b.cls))))};
+$('#dlr').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('jan-radar-tizim.csv','﻿Сынып,Аты-жөні,Код,Ескі кодтар\n'+L.roster.map(r=>[r.cls,r.name,r.code,(r.old||[]).join(' ')].map(q).join(',')).join('\n'))};
+$('#rrest').onchange=async()=>{const f=$('#rrest').files[0];if(!f)return;const rows=parseCSV(await f.text());const h=rows.shift()||[];const ci={c:col(h,['сынып']),n:col(h,['аты']),k:col(h,['код']),o:col(h,['ескі'])};
+ if(ci.c<0||ci.n<0||ci.k<0){flash($('#dlst'),'Бұл сақтық көшірме файлы емес.',false);return}let n=0;
+ for(const r of rows){const c=normCls(r[ci.c]),nm=String(r[ci.n]).trim(),k=String(r[ci.k]).trim().toUpperCase();if(!c||!nm||!k)continue;let e=rosterFind(c,nkey(nm));if(!e){e={id:'r'+(++uid),cls:c,name:nm};L.roster.push(e)}e.code=k;e.old=ci.o>=0?String(r[ci.o]||'').split(/\s+/).filter(Boolean):[];n++}
+ L.view='real';save();build();renderAll();flash($('#dlst'),`${n} оқушы қалпына келтірілді.`)};
+
+/* DATA: Білім Класс files */
+let PEND=[];
+function pendRender(){
+ $('#gq').innerHTML=PEND.map((p,i)=>{const R=p.R;const n=R.st.length;
+  const info=R.err?`<p class="warn">${esc(R.err)}</p>`:R.kind==='journal'?`<p>Түрі: <b>күндер бойынша журнал</b> · ${n} оқушы · ${R.dates.length} сабақ күні (${dm(R.dates[0])}–${dm(R.dates.at(-1))}) · бағалар ${R.scale===100?'пайызбен':R.scale+' баллдық шкаламен'}${Object.keys(R.codes).length?' · сабақ жіберу белгілері: '+esc(Object.entries(R.codes).map(([k,v])=>k+'×'+v).join(', ')):''}</p>`:R.kind==='manual'?`<p>Түрі: <b>қолмен толтырылған үлгі</b> · ${n} оқушы · кезеңдер: ${esc(R.periods.join(', '))}</p>`:`<p>Түрі: <b>бір кезеңнің есебі (күні жоқ)</b> · ${n} оқушы${R.scale?' · бағалар '+(R.scale===100?'пайызбен':R.scale+' баллдық'):''}</p>`;
+  const first=R.st.slice(0,3).map(s=>esc(s.name)).join(', ');
+  const prev=R.rows.slice(0,10).map((r,ri)=>`<tr><th>${ri+1}</th>${Array.from({length:Math.min(12,Math.max(...R.rows.slice(0,10).map(x=>x.length),1))},(_,c)=>`<td>${esc(r[c] instanceof Date?ds(r[c]):r[c])}</td>`).join('')}</tr>`).join('');
+  const ncols=Math.min(20,Math.max(1,...R.rows.slice(0,15).map(x=>x.length)));
+  return `<div class="fcard"><b>${esc(R.file)}${R.sheet?' · '+esc(R.sheet):''}</b>${info}${n?`<p class="note" style="margin:0 0 8px">Алғашқы оқушылар: ${first}</p>`:''}
+  <div class="two">${R.kind!=='manual'?`<div><label for="pc${i}">Сынып</label><input id="pc${i}" value="${esc(R.cls)}" placeholder="мысалы, 7А"></div>`:''}${R.kind==='snapshot'?`<div><label for="pl${i}">Кезеңнің атауы</label><input id="pl${i}" value="${esc(R.label)}"></div>`:''}</div>
+  <div class="chips" style="margin-top:10px"><button class="pri" data-padd="${i}" ${R.err||!n?'disabled':''}>Қосу</button><button data-pdel="${i}">Бас тарту</button></div>
+  <details><summary>Қолмен баптау</summary><div class="two"><div><label for="ph${i}">Тақырып жолы (күндер жазылған жол)</label><select id="ph${i}">${Array.from({length:Math.min(25,R.rows.length)},(_,r)=>`<option value="${r}" ${r===R.hdr?'selected':''}>${r+1}-жол</option>`).join('')}</select></div>
+  <div><label for="pn${i}">Аты-жөні бағаны</label><select id="pn${i}">${Array.from({length:ncols},(_,c)=>`<option value="${c}" ${c===R.nc?'selected':''}>${L2(c)} баған</option>`).join('')}</select></div></div>
+  <button data-pre="${i}" style="margin-top:8px">Қайта талдау</button><div class="scroll" style="margin-top:8px"><table class="mini"><tr><th></th>${Array.from({length:12},(_,c)=>`<th>${L2(c)}</th>`).join('')}</tr>${prev}</table></div></details></div>`}).join('');
+}
+$('#gf').onchange=async()=>{const st=$('#gst');const fs=[...$('#gf').files];if(!fs.length)return;flash(st,'Файлдар оқылып жатыр…');
+ try{for(const f of fs){const sh=await readFile(f);for(const s of sh){if(!s.rows.length)continue;const R=analyze(s.rows,{file:f.name,sheet:s.sheet});if(!R.err&&R.st.length<3&&sh.length>1)continue;PEND.push({R})}}
+  flash(st,PEND.length?'Төмендегі нәтижені тексеріп, «Қосу» батырмасын басыңыз.':'Файлдан оқушылар табылмады.',!!PEND.length)}catch(e){flash(st,e.message,false)}
+ $('#gf').value='';pendRender()};
+$('#gq').onclick=e=>{const t=e.target;
+ if(t.dataset.pdel!=null){PEND.splice(+t.dataset.pdel,1);pendRender();return}
+ if(t.dataset.pre!=null){const i=+t.dataset.pre;const R=PEND[i].R;PEND[i].R=analyze(R.rows,{file:R.file,sheet:R.sheet},{hdr:+$('#ph'+i).value,nc:+$('#pn'+i).value});pendRender();return}
+ if(t.dataset.padd!=null){const i=+t.dataset.padd;const R=PEND[i].R;
+  if(R.kind!=='manual'){const c=normCls($('#pc'+i).value);if(!c){flash($('#gst'),'Сыныпты көрсетіңіз.',false);return}R.cls=c}
+  if(R.kind==='snapshot')R.label=$('#pl'+i).value.trim()||R.label;
+  const e={id:'g'+(++uid),file:R.file,sheet:R.sheet,cls:R.cls,subj:R.subj,kind:R.kind,label:R.label,periods:R.periods,scale:R.scale,dates:R.dates,st:R.st.map(s=>R.kind==='journal'?{name:s.name,key:s.key,by:s.by}:R.kind==='manual'?s:{name:s.name,key:s.key,g:s.g,a:s.a})};
+  for(const s of e.st)ensureRoster(R.kind==='manual'?s.cls:R.cls,s.name);
+  L.gfiles.push(e);L.view='real';save();PEND.splice(i,1);pendRender();build();renderAll();flash($('#gst'),`Қосылды: ${e.st.length} оқушы. Тізім мен кодтар жаңартылды.`)}};
+function glist(){$('#gl').innerHTML=L.gfiles.length?`<table class="t"><tr><th>Файл</th><th>Сынып</th><th>Түрі</th><th></th></tr>${L.gfiles.map(f=>`<tr><td>${esc(f.file)}${f.sheet?' · '+esc(f.sheet):''}</td><td>${esc(f.cls)}</td><td>${f.kind==='journal'?`журнал, ${f.dates.length} күн`:f.kind==='manual'?'үлгі':'кезең: '+esc(f.label)}</td><td><button class="link" data-gdel="${esc(f.id)}">Өшіру</button></td></tr>`).join('')}</table>`:'<p class="empty">Әзірге жоқ.</p>'}
+$('#gl').onclick=e=>{const id=e.target.dataset.gdel;if(!id)return;L.gfiles=L.gfiles.filter(f=>f.id!==id);save();build();renderAll()};
+const T2='Сынып,Аты-жөні,Апта,Орташа баға,Жіберілген сабақ\n7А,Әлиев Нұрасыл,1,8.2,0\n7А,Әлиев Нұрасыл,2,7.1,3';
+$('#tpl2').textContent=T2;
+const rdcsv=(inp,k)=>{inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{const st=$('#dst');const old=L[k];L[k]=t;
+ if(k==='csv1'){const h=(parseCSV(t)[0]||[]);if(col(h,['код','code'])<0||col(h,['көңіл','настроен','mood'])<0){L[k]=old;flash(st,'«Код» және «Көңіл-күй» бағандары табылмады.',false);return}}
+ if(k==='csvS'){const h=(parseCSV(t)[0]||[]);if(col(h,['шарша','устал'])<0){L[k]=old;flash(st,'Ұжым пульсі бағандары табылмады.',false);return}}
+ L.view='real';save();build();renderAll();flash(st,L.err?'Қате: '+L.err:'Жүктелді.',!L.err);inp.value=''})}};
+rdcsv($('#f1'),'csv1');rdcsv($('#f3'),'csvS');
+function dmode(){$('#dmode').textContent=L.view==='sample'?'Қазір ойдан жасалған үлгі деректер көрсетіліп тұр.':`Нақты деректер: ${L.roster.length} оқушы тізімде, ${L.gfiles.length} журнал файлы, көңіл-күй файлы ${L.csv1?'жүктелген':'жүктелмеген'}.`;
+ $('#vs').setAttribute('aria-pressed',L.view==='sample');$('#vr').setAttribute('aria-pressed',L.view==='real')}
+$('#vs').onclick=()=>{L.view='sample';save();build();renderAll()};
+$('#vr').onclick=()=>{L.view='real';save();build();renderAll()};
+let clr=0;$('#dclear').onclick=()=>{if(!clr){clr=1;$('#dclear').textContent='Растау: тізім, кодтар және барлық жүктелген дерек өшіріледі';$('#dclr').textContent='Алдымен тізімнің сақтық көшірмесін жасаңыз («Кіру және QR» бөлімі).';return}
+ clr=0;L={add:[],notes:[],box:[],staff:[],roster:[],gfiles:[],acts:{},read:{},pulse:{},seeded:1,view:'sample'};save();build();renderAll();$('#dclear').textContent='Осы браузердегі барлық деректі өшіру';$('#dclr').textContent='Өшірілді.'};
+
+/* EVENTS + ROUTING */
+$('#queue').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)};
+$('#noad').onclick=$('#queue').onclick;$('#up').onclick=$('#queue').onclick;
+$('#qf').onclick=e=>{const b=e.target.closest('button');if(!b)return;QF=b.dataset.f;for(const x of $('#qf').children)x.setAttribute('aria-pressed',x===b);panel()};
+$('#qs').oninput=panel;
+$('#box').onclick=e=>{const k=e.target.dataset.read;if(!k)return;L.read[k]=!L.read[k];save();panel()};
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+function renderAll(){panel();stuSel();student();teacher();staff();access();glist();dmode()}
+const VIEWS=['panel','student','teacher','staff','access','data','about'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'panel';
+ for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===v);
+ for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+addEventListener('hashchange',route);
+build();renderAll();route();
+}
+</script>
+</body>
+</html>
