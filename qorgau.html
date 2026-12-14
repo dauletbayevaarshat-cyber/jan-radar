@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жан радары — қорғау презентациясы</title>
+<meta name="description" content="«Жан радары»: оқушының үнсіз белгісін ерте байқау. Педагогикалық идеялар фестивалі, «Психолог сандықшасы».">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..800&family=Inter:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B1524;color:#F6F4EF;font-family:'Inter',Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(11,21,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px;white-space:nowrap;color:#F6F4EF;text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#6FD3C8 0 3px,transparent 4px),repeating-radial-gradient(circle,transparent 0 4px,rgba(111,211,200,.7) 4px 5px);position:relative;overflow:hidden}
+.logo i::after{content:'';position:absolute;inset:0;background:conic-gradient(rgba(111,211,200,.8),transparent 30%);animation:spin 3s linear infinite}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav button,.tool{background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:#C9D6DF;white-space:nowrap}
+nav button:hover,.tool:hover{background:rgba(255,255,255,.08)}
+nav button.on{background:rgba(111,211,200,.16);border-color:rgba(111,211,200,.4);color:#8FE3D8}
+.tool{border-color:rgba(255,255,255,.16)}
+.tool.on{background:#6FD3C8;color:#0B1524;border-color:#6FD3C8}
+#vp{position:fixed;left:0;right:0;top:64px;bottom:52px}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center;border-radius:18px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+#stage>section.active{opacity:1;visibility:visible}
+#stage>section:not(.active) *{animation:none!important}
+#stage>section.active>*:not(.sweep){animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+#stage>section.active>*:nth-child(2){animation-delay:.08s}#stage>section.active>*:nth-child(3){animation-delay:.16s}#stage>section.active>*:nth-child(4){animation-delay:.24s}#stage>section.active>*:nth-child(5){animation-delay:.32s}#stage>section.active>*:nth-child(6){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.sweep{position:absolute;border-radius:50%;background:conic-gradient(from 0deg,rgba(111,211,200,.42),rgba(111,211,200,0) 22%,rgba(111,211,200,0));animation:spin 6s linear infinite!important;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 20px;background:rgba(11,21,36,.82);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.08);z-index:20}
+.bar{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#1F7A75,#6FD3C8);border-radius:99px;transition:width .4s}
+.arr{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;display:grid;place-items:center;font-size:18px}
+.arr:hover{background:rgba(255,255,255,.1)}
+#cnt{font-size:14px;font-weight:600;color:#C9D6DF;min-width:64px;text-align:center}
+#notes{position:fixed;right:20px;bottom:68px;width:min(560px,calc(100vw - 40px));max-height:42vh;overflow:auto;padding:20px 24px;background:rgba(14,26,44,.94);border:1px solid rgba(111,211,200,.3);border-radius:18px;font-size:17px;line-height:1.55;color:#E3ECF1;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);z-index:30;display:none}
+#notes.on{display:block}
+#notes h4{margin:0 0 8px;font:700 12px 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8FE3D8}
+.hint{font-size:12px;color:#7F93A6;white-space:nowrap}
+@media(max-width:760px){.hint,.logo span{display:none}#vp{top:56px}header{height:56px}}
+body.fs header,body.fs footer{opacity:0;transition:opacity .3s}body.fs header:hover,body.fs footer:hover{opacity:1}body.fs #vp{top:0;bottom:0}body.fs #stage{border-radius:0}
+#stage>section{position:relative;z-index:0;overflow:hidden;padding:128px;color:#1E2A3A;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;gap:40px;
+background:radial-gradient(900px 700px at 108% -12%,rgba(111,211,200,.38),rgba(111,211,200,0) 62%),radial-gradient(820px 620px at -12% 112%,rgba(232,176,74,.20),rgba(232,176,74,0) 60%),linear-gradient(180deg,#F9F7F2,#F0EDE5)}
+#stage>section::before{content:'';position:absolute;z-index:-1;right:-300px;top:-300px;width:820px;height:820px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(31,122,117,0) 0 66px,rgba(31,122,117,.11) 66px 68px);pointer-events:none}
+#stage>section.dark{color:#F6F4EF;background:radial-gradient(1000px 720px at 82% 34%,rgba(31,122,117,.62),rgba(31,122,117,0) 66%),radial-gradient(760px 540px at 6% 104%,rgba(232,176,74,.18),rgba(232,176,74,0) 60%),linear-gradient(160deg,#14243B,#0B1524)}
+#stage>section.dark::before{left:-340px;right:auto;top:auto;bottom:-380px;background:repeating-radial-gradient(circle,rgba(111,211,200,0) 0 66px,rgba(111,211,200,.10) 66px 68px)}
+h1,h2,h3{font-family:'Montserrat',Verdana,sans-serif;margin:0}
+h1{font-size:128px;font-weight:800;line-height:1.02;letter-spacing:-0.025em}
+h2{font-size:64px;font-weight:800;line-height:1.1;letter-spacing:-0.015em;color:#15233A}
+.dark h2{color:#F6F4EF}
+h3{font-size:32px;font-weight:700;line-height:1.2}
+p{margin:0;font-size:30px;line-height:1.4;color:#4A5568}
+.dark p{color:#C9D6DF}
+.eyebrow{align-self:flex-start;font-size:22px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#16615D;background:rgba(31,122,117,.12);border:1px solid rgba(31,122,117,.22);padding:8px 22px;border-radius:999px}
+.dark .eyebrow{color:#8FE3D8;background:rgba(111,211,200,.12);border-color:rgba(111,211,200,.3)}
+.lead{font-size:40px;line-height:1.3;color:#1E2A3A}
+.dark .lead{color:#F6F4EF}
+.small{font-size:24px}
+.source{font-size:22px;color:#6B7280}
+.dark .source{color:#9FB3C2}
+.row{display:flex;gap:32px}
+.col{display:flex;flex-direction:column;gap:16px}
+.card{background:rgba(255,255,255,.74);border:1px solid rgba(30,42,58,.08);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:14px;flex:1;box-shadow:inset 0 5px 0 #1F7A75,0 28px 60px -30px rgba(20,40,60,.38),0 2px 6px rgba(20,40,60,.05);backdrop-filter:blur(8px)}
+.card .num{font-family:'Montserrat',Verdana,sans-serif;font-size:64px;font-weight:800;color:#1F7A75;line-height:1}
+.dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:inset 0 5px 0 #6FD3C8,0 30px 60px -30px rgba(0,0,0,.6)}
+.dark .card h3{color:#F6F4EF}
+.tag{display:inline-block;font-size:24px;font-weight:700;padding:6px 18px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(20,40,60,.5)}
+.g{background:#2F7D53;color:#F6F4EF}
+.y{background:#E8B04A;color:#1E2A3A}
+.r{background:#B9413A;color:#F6F4EF}
+.big{font-family:'Montserrat',Verdana,sans-serif;font-size:200px;font-weight:800;line-height:1;color:#1E2A3A;letter-spacing:-0.03em}
+.dark .big{color:#F6F4EF}
+.accent{color:#1F7A75}
+.dark .accent{color:#6FD3C8}
+table{border-collapse:separate;border-spacing:0;width:100%;background:rgba(255,255,255,.74);border-radius:24px;overflow:hidden;box-shadow:0 28px 60px -30px rgba(20,40,60,.35);border:1px solid rgba(30,42,58,.08)}
+th{font-size:22px;text-align:left;padding:18px 24px;color:#F6F4EF;background:#1E2A3A;font-weight:700;letter-spacing:.04em}
+td{font-size:28px;padding:18px 24px;border-bottom:1px solid rgba(30,42,58,.08);color:#1E2A3A;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.rise{animation:rise .7s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.fragment{opacity:0;transition:opacity .4s}
+.fragment.visible{opacity:1}
+
+#stage>section{position:absolute;inset:0}
+</style></head><body>
+<header><a class="logo" href="./"><i></i><span>Жан радары</span></a><nav id="nav"><button data-go="0">Кіріспе</button><button data-go="3">Идея</button><button data-go="7">Платформа</button><button data-go="9">Деректер</button><button data-go="13">Нәтиже</button><button data-go="17">Қорытынды</button><button data-go="19">Қосымша</button></nav>
+<button class="tool" id="bN" title="Қорғау сөзі (N)">Сөз</button><button class="tool" id="bF" title="Толық экран (F)">Толық экран</button></header>
+<div id="vp"><div id="stage">
+<section data-i="0" id="cover" class="dark" style="justify-content:center;gap:36px" data-transition="fade">
+<div class="sweep" style="left:1280px;top:160px;width:760px;height:760px"></div><svg aria-label="Радар белгісі" viewBox="0 0 600 600" width="760" height="760" style="position:absolute;right:-120px;top:160px;opacity:.9"><circle cx="300" cy="300" r="290" fill="none" stroke="#34485F" stroke-width="3"/><circle cx="300" cy="300" r="210" fill="none" stroke="#34485F" stroke-width="3"/><circle cx="300" cy="300" r="130" fill="none" stroke="#34485F" stroke-width="3"/><circle cx="300" cy="300" r="50" fill="none" stroke="#34485F" stroke-width="3"/><line x1="300" y1="300" x2="505" y2="95" stroke="#6FD3C8" stroke-width="4"/><circle cx="420" cy="190" r="16" fill="#E8B04A"/><circle cx="215" cy="420" r="12" fill="#6FD3C8"/><circle cx="390" cy="395" r="12" fill="#6FD3C8"/><circle cx="300" cy="300" r="10" fill="#6FD3C8"/></svg>
+<p class="eyebrow rise">Педагогикалық идеялар фестивалі · «Психолог сандықшасы»</p>
+<h1 class="rise d1" style="width:1100px">Жан радары</h1>
+<p class="lead rise d2" style="width:1000px">Оқушының үнсіз белгісін ерте байқау: көңіл-күй, қатысу және баға бір көріністе</p>
+<p class="rise d3" style="width:1000px;margin-top:24px">[Аты-жөні], педагог-психолог · [Мектеп атауы], Алматы · 2026</p>
+
+</section>
+<section data-i="1" id="hook" style="justify-content:center;gap:48px" data-transition="fade">
+<p class="eyebrow rise">Біздің мектеп</p>
+<div class="row rise d1" style="align-items:baseline;gap:64px">
+<div class="col"><p class="big">1</p><p class="lead">психолог</p></div>
+<p class="big" style="color:#B8B2A4">·</p>
+<div class="col"><p class="big accent">300</p><p class="lead">оқушы</p></div>
+</div>
+<p class="lead rise d2" style="width:1400px">Бала қиналғанда бірден айтпайды. Алдымен ол <b>үнсіз белгі</b> береді.</p>
+
+</section>
+<section data-i="2" id="problem">
+<p class="eyebrow">Мәселе</p>
+<h2 style="width:1500px">Әр ересек бір бөлшекті көреді, толық суретті ешкім көрмейді</h2>
+<div class="row">
+<div class="card rise d1"><h3>Сынып жетекші</h3><p>«Аптасына екі сабақ жіберді»</p><p class="small accent"><b>Қатысу</b></p></div>
+<div class="card rise d2"><h3>Пән мұғалімі</h3><p>«Бағасы 7-ден 4-ке түсті»</p><p class="small accent"><b>Үлгерім</b></p></div>
+<div class="card rise d3"><h3>Психолог</h3><p>«Дәлізде жалғыз жүр, көңілсіз»</p><p class="small accent"><b>Көңіл-күй</b></p></div>
+</div>
+<p class="source">ҚР: бір психологқа орта есеппен 300+ оқушы, ірі қалаларда 1000+ · 2024 жылдан буллингке қарсы заң күшінде · ЮНИСЕФ: суицид жасөспірімдер өлімінің негізгі сыртқы себебі</p>
+
+</section>
+<section data-i="3" id="idea" class="dark" style="flex-direction:row;align-items:center;gap:80px" data-transition="fade">
+<div class="col" style="width:820px;gap:36px">
+<p class="eyebrow">Идея</p>
+<h2>«Үш сигнал» ережесі</h2>
+<p class="lead" style="font-size:44px;line-height:1.35">Бір сигнал: кездейсоқтық.<br>Екі сигнал: назар аудар.<br><span class="accent"><b>Үш сигнал: әрекет ет.</b></span></p>
+</div>
+<svg aria-label="Көңіл-күй, қатысу және баға шеңберлері қиылысып, ортасында «Назар» сөзі тұр" viewBox="0 0 700 640" width="760" height="694"><circle cx="350" cy="225" r="200" fill="#6FD3C8" fill-opacity=".28" stroke="#6FD3C8" stroke-width="4"/><circle cx="235" cy="420" r="200" fill="#E8B04A" fill-opacity=".25" stroke="#E8B04A" stroke-width="4"/><circle cx="465" cy="420" r="200" fill="#E78A80" fill-opacity=".25" stroke="#E78A80" stroke-width="4"/><text x="350" y="120" text-anchor="middle" font-family="Montserrat, Verdana, sans-serif" font-size="38" font-weight="700" fill="#F6F4EF">Көңіл-күй</text><text x="150" y="500" text-anchor="middle" font-family="Montserrat, Verdana, sans-serif" font-size="38" font-weight="700" fill="#F6F4EF">Қатысу</text><text x="550" y="500" text-anchor="middle" font-family="Montserrat, Verdana, sans-serif" font-size="38" font-weight="700" fill="#F6F4EF">Баға</text><text x="350" y="370" text-anchor="middle" font-family="Montserrat, Verdana, sans-serif" font-size="34" font-weight="800" fill="#F6F4EF">НАЗАР</text></svg>
+
+</section>
+<section data-i="4" id="goal">
+<p class="eyebrow">Мақсат пен міндеттер</p>
+<div class="row" style="gap:72px;flex:1">
+<div class="col" style="width:640px;gap:28px">
+<h2>Мақсат</h2>
+<p class="lead">Қолдауға мұқтаж оқушыны ерте анықтап, оған <b>уақытылы</b> көмек ұйымдастыру.</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">1</p><p>Оқушыға апта сайын 30 секундтық «Қалайсың?» белгісі (жеке QR код арқылы)</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">2</p><p>Білім Класс бағалары мен қатысуын бір кестеге біріктіру</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">3</p><p>Бағдаршам арқылы қолдау деңгейін анықтау: жасыл, сары, қызыл</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">4</p><p>Әр белгіге жауапты адам мен мерзімі бар әрекет жоспарын жасау</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">5</p><p>Мұғалімдердің эмоциялық күйін де анонимді түрде бақылау</p></div>
+</div>
+</div>
+
+</section>
+<section data-i="5" id="flow">
+<p class="eyebrow">Қалай жұмыс істейді</p>
+<h2>Аптасына бір цикл</h2>
+<div class="row" style="align-items:stretch;gap:20px;margin-top:24px">
+<div class="card rise"><p class="num">1</p><h3>Оқушы</h3><p>QR карточка, 30 секунд: көңіл-күй, сезім сөзі</p></div>
+<svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48" style="align-self:center;flex:none"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#1F7A75" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card rise d1"><p class="num">2</p><h3>Мұғалім</h3><p>Білім Класстан Excel файлын жүктейді: баға мен қатысу</p></div>
+<svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48" style="align-self:center;flex:none"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#1F7A75" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card rise d2"><p class="num">3</p><h3>Жан радары</h3><p>Үш сигналды санап, бағдаршам түсін береді</p></div>
+<svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48" style="align-self:center;flex:none"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#1F7A75" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card rise d3" style="background:#1E2A3A;border-color:#1E2A3A"><p class="num" style="color:#6FD3C8">4</p><h3 style="color:#F6F4EF">Психолог мен сынып жетекші</h3><p style="color:#C9D6DF">Жұма сайын 15 минут: тізім, жоспар, мерзім</p></div>
+</div>
+
+</section>
+<section data-i="6" id="light">
+<p class="eyebrow">Бағдаршам</p>
+<h2>Әр түске нақты әрекет</h2>
+<table>
+<tr><th style="width:260px">Деңгей</th><th>Қашан</th><th>Не істейміз</th><th style="width:220px">Күтілетін үлес</th></tr>
+<tr><td><p class="tag g">Жасыл</p></td><td>0–1 сигнал</td><td>Жалпы қолдау: сынып сағаты, эмоция сөздігі</td><td><b>~80%</b></td></tr>
+<tr><td><p class="tag y">Сары</p></td><td>2 сигнал немесе буллинг белгісі</td><td>Сынып жетекшінің әңгімесі, 2 апта бақылау</td><td><b>~15%</b></td></tr>
+<tr><td><p class="tag r">Қызыл</p></td><td>3 сигнал, «Көмек керек» батырмасы немесе 5 күн қатарынан өте төмен көңіл-күй</td><td>Психологтың жеке әңгімесі, ата-анамен байланыс</td><td><b>~5%</b></td></tr>
+</table>
+<p class="source">Үлес MTSS (көп деңгейлі қолдау жүйесі) моделі бойынша күтіледі</p>
+
+</section>
+<section data-i="7" id="screen" style="gap:28px" data-transition="fade">
+<p class="eyebrow">Платформа · психолог панелі</p>
+<h2>Бір экранда бүкіл мектеп</h2>
+<div style="background:#FBFAF6;border:2px solid #D8D3C6;border-radius:24px;display:flex;flex-direction:column;overflow:hidden">
+<div style="background:#1E2A3A;padding:16px 28px;display:flex;justify-content:space-between"><p class="small" style="color:#F6F4EF"><b>Жан радары</b> · Панель</p><p class="small" style="color:#9FB3C2">Үлгі деректер, нақты оқушылар емес</p></div>
+<div class="row" style="padding:24px 28px 8px;gap:20px">
+<div class="card" style="padding:20px 24px;gap:4px"><p class="small">Оқушы</p><p class="num" style="font-size:52px">294</p></div>
+<div class="card" style="padding:20px 24px;gap:4px"><p class="small">Белгі қойды</p><p class="num" style="font-size:52px">87%</p></div>
+<div class="card" style="padding:20px 24px;gap:4px;border-color:#2F7D53"><p class="small">Жасыл</p><p class="num" style="font-size:52px;color:#2F7D53">85%</p></div>
+<div class="card" style="padding:20px 24px;gap:4px;border-color:#E8B04A"><p class="small">Сары</p><p class="num" style="font-size:52px;color:#9A6A10">8%</p></div>
+<div class="card" style="padding:20px 24px;gap:4px;border-color:#B9413A"><p class="small">Қызыл</p><p class="num" style="font-size:52px;color:#B9413A">7%</p></div>
+</div>
+<table style="margin:0 28px 20px;width:auto">
+<tr><th>Код</th><th>Көңіл-күй</th><th>Қатысу</th><th>Баға</th><th>Деңгей</th><th>Жоспар</th></tr>
+<tr><td>7А-K4P</td><td>төмендеді</td><td>3 сабақ жоқ</td><td>−14%</td><td><p class="tag r">Қызыл</p></td><td>Психолог, сәрсенбі</td></tr>
+<tr><td>9Б-R7M</td><td>төмендеді</td><td>қалыпты</td><td>−11%</td><td><p class="tag y">Сары</p></td><td>Сынып жетекші, жұма</td></tr>
+</table>
+</div>
+
+</section>
+<section data-i="8" id="student" style="flex-direction:row;gap:96px;align-items:center">
+<div style="width:500px;height:824px;flex:none;background:#1E2A3A;border-radius:56px;padding:20px;display:flex">
+<div style="flex:1;background:#FBFAF6;border-radius:40px;padding:40px 32px;display:flex;flex-direction:column;gap:22px">
+<p class="small" style="color:#6B7280">Код: 7А-K4P</p>
+<h3>Бүгін қалайсың?</h3>
+<div class="row" style="gap:10px">
+<p class="tag" style="background:#B9413A;color:#F6F4EF">1</p><p class="tag" style="background:#E08A5A;color:#1E2A3A">2</p><p class="tag y">3</p><p class="tag" style="background:#7FBF8E;color:#1E2A3A">4</p><p class="tag g">5</p>
+</div>
+<p class="small">Қандай сезім? <b>шаршадым · уайым · тыныштық · қуаныш</b></p>
+<p class="small">Мектепте сенетін ересек бар ма?</p>
+<p class="small">Осы аптада біреу саған әдейі зиян келтірді ме?</p>
+<p class="tag r" style="text-align:center;font-size:28px;padding:14px">Көмек керек</p>
+<p class="small" style="color:#6B7280">Сенім телефоны: 150 · 112</p>
+</div>
+</div>
+<div class="col" style="gap:32px;flex:1">
+<p class="eyebrow">Оқушы беті</p>
+<h2>30 секунд, аты-жөні жоқ</h2>
+<p>Әр оқушының жеке QR карточкасы бар. Онда аты емес, тек коды жазылған.</p>
+<p>Сұрақтар ғылыми негізделген: сенетін ересек (байланыстылық) және буллинг.</p>
+<p><b>«Көмек керек»</b> батырмасы оқушыны бірден қызыл деңгейге шығарады.</p>
+</div>
+
+</section>
+<section data-i="9" id="levels" data-transition="fade" style="gap:28px">
+<p class="eyebrow">Үлгі деректер · 1</p>
+<h2>294 оқушының 45-іне назар керек</h2>
+<svg aria-label="Деңгейлер үлесі: үлгіде жасыл 249 оқушы (85%), сары 24 (8%), қызыл 21 (7%); MTSS бойынша күтілетіні 80%, 15%, 5%" viewBox="0 0 1664 320" width="1664" height="320"><text x="0" y="76" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">Үлгі деректер</text><rect x="300" y="20" width="1153" height="84" rx="4" fill="#2F7D53"/><text x="314" y="76" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#F6F4EF">Жасыл: 249 · 85%</text><rect x="1455" y="20" width="110" height="84" rx="4" fill="#C98A1B"/><text x="1455" y="138" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">24 · 8%</text><rect x="1567" y="20" width="97" height="84" rx="4" fill="#B9413A"/><text x="1664" y="138" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">21 · 7%</text><text x="0" y="246" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">Күтілетін (MTSS)</text><rect x="300" y="190" width="1089" height="84" rx="4" fill="#2F7D53"/><text x="314" y="246" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#F6F4EF">Жасыл: 80%</text><rect x="1391" y="190" width="203" height="84" rx="4" fill="#C98A1B"/><text x="1391" y="308" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">15%</text><rect x="1596" y="190" width="68" height="84" rx="4" fill="#B9413A"/><text x="1664" y="308" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">5%</text></svg>
+<div class="row">
+<div class="card"><h3>Жасыл · 249</h3><p>Жалпы қолдау жеткілікті: сынып сағаты, эмоция сөздігі.</p></div>
+<div class="card"><h3>Сары · 24</h3><p>Сынып жетекші сөйлеседі, 2 апта бақылайды.</p></div>
+<div class="card"><h3>Қызыл · 21</h3><p>Психологтың жеке әңгімесі. Жүктеме 294 емес, 21 оқушыға шоғырланады.</p></div>
+</div>
+<p class="source">Дереккөз: «Жан радары» сайтындағы жасанды үлгі деректер (294 оқушы, 14 сынып, 24.11–14.12.2026). Нақты оқушылар емес.</p>
+
+</section>
+<section data-i="10" id="trend" style="gap:32px">
+<p class="eyebrow">Үлгі деректер · 2</p>
+<h2>Мектептің көңіл-күй динамикасы</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<svg aria-label="Мектеп бойынша орташа көңіл-күй, 24 қарашадан 14 желтоқсанға дейін: 3,85-тен 3 желтоқсанда 3,95-ке көтеріліп, 10 желтоқсанда 3,65-ке түсті" viewBox="0 0 1100 560" width="1100" height="560"><rect x="692" y="30" width="312" height="450" fill="#EDE7DA"/><text x="702" y="64" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">Тоқсан соңы</text><line x1="100" x2="1080" y1="480" y2="480" stroke="#DDD8CC" stroke-width="1"/><text x="84" y="488" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">3,5</text><line x1="100" x2="1080" y1="392" y2="392" stroke="#DDD8CC" stroke-width="1"/><text x="84" y="400" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">3,6</text><line x1="100" x2="1080" y1="304" y2="304" stroke="#DDD8CC" stroke-width="1"/><text x="84" y="312" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">3,7</text><line x1="100" x2="1080" y1="216" y2="216" stroke="#DDD8CC" stroke-width="1"/><text x="84" y="224" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">3,8</text><line x1="100" x2="1080" y1="128" y2="128" stroke="#DDD8CC" stroke-width="1"/><text x="84" y="136" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">3,9</text><line x1="100" x2="1080" y1="40" y2="40" stroke="#DDD8CC" stroke-width="1"/><text x="84" y="48" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">4,0</text><text x="100" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">24.11</text><text x="236" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">26.11</text><text x="372" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">30.11</text><text x="508" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">02.12</text><text x="644" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">04.12</text><text x="780" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">08.12</text><text x="916" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">10.12</text><text x="1052" y="520" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">14.12</text><polyline fill="none" stroke="#1F7A75" stroke-width="4" stroke-linejoin="round" points="100,172 168,128 236,102 304,181 372,110 440,128 508,119 576,84 644,146 712,216 780,269 848,304 916,348 984,322 1052,286"/><circle cx="100" cy="172" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="168" cy="128" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="236" cy="102" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="304" cy="181" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="372" cy="110" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="440" cy="128" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="508" cy="119" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="576" cy="84" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="644" cy="146" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="712" cy="216" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="780" cy="269" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="848" cy="304" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="916" cy="348" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="984" cy="322" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><circle cx="1052" cy="286" r="6" fill="#1F7A75" stroke="#F6F4EF" stroke-width="2"/><text x="576" y="64" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">3,95 · ең жоғары</text><text x="916" y="388" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">3,65 · ең төмен</text></svg>
+<div class="col" style="flex:1;gap:24px">
+<p class="big" style="font-size:120px;color:#B9413A">−0,30</p>
+<p>Орташа көңіл-күй (1–5 шкала) 3 желтоқсаннан кейін бір аптада 3,95-тен 3,65-ке түсті.</p>
+<p><b>Не істейміз:</b> жеке оқушыға емес, бүкіл мектепке шара: жиынтық бағалау кезеңінде стресспен жұмыс сабағы.</p>
+</div>
+</div>
+<p class="source">Күн сайынғы орташа мән, күніне 246–266 жауап. Дереккөз: сайттағы жасанды үлгі деректер.</p>
+
+</section>
+<section data-i="11" id="signals" style="gap:32px">
+<p class="eyebrow">Үлгі деректер · 3</p>
+<h2>Сигналдар қалай қосылады</h2>
+<div class="row" style="gap:64px;align-items:flex-start">
+<svg aria-label="Сигналдар саны: көңіл-күй 33, баға 33, қатысу 15, 5 күн өте төмен 12, «Көмек керек» 8" viewBox="0 0 940 440" width="940" height="440"><text x="0" y="58" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">Көңіл-күй төмендеді</text><rect x="400" y="28" width="470" height="44" rx="4" fill="#1F7A75"/><text x="884" y="60" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">33</text><text x="0" y="142" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">Баға 10%-дан көп түсті</text><rect x="400" y="112" width="470" height="44" rx="4" fill="#1F7A75"/><text x="884" y="144" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">33</text><text x="0" y="226" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">Аптасына 3+ сабақ жіберді</text><rect x="400" y="196" width="214" height="44" rx="4" fill="#1F7A75"/><text x="628" y="228" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">15</text><text x="0" y="310" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">5 күн қатарынан өте төмен</text><rect x="400" y="280" width="171" height="44" rx="4" fill="#B9413A"/><text x="585" y="312" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">12</text><text x="0" y="394" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">«Көмек керек» батырмасы</text><rect x="400" y="364" width="114" height="44" rx="4" fill="#B9413A"/><text x="528" y="396" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E2A3A">8</text></svg>
+<div class="col" style="flex:1;gap:20px">
+<div class="row" style="align-items:center;gap:24px"><p class="big" style="font-size:72px;flex:none;color:#2F7D53;width:160px">261</p><p style="flex:1">сигнал жоқ</p></div>
+<div class="row" style="align-items:center;gap:24px"><p class="big" style="font-size:72px;flex:none;color:#C98A1B;width:160px">18</p><p style="flex:1">екі сигнал: көңіл-күй + баға</p></div>
+<div class="row" style="align-items:center;gap:24px"><p class="big" style="font-size:72px;flex:none;color:#B9413A;width:160px">15</p><p style="flex:1">үш сигнал: көңіл-күй + баға + қатысу</p></div>
+</div>
+</div>
+<p>Бір сигнал бойынша 33 «күдікті» оқушы шығар еді. Үш сигнал ережесі нақты әрекетті <b>15 оқушыға</b> бағыттайды, ал «Көмек керек» басқан 8 оқушы бірден қызыл деңгейге түседі.</p>
+<p class="source">Дереккөз: «Жан радары» сайтындағы жасанды үлгі деректер (294 оқушы, 14 сынып, 24.11–14.12.2026). Нақты оқушылар емес.</p>
+
+</section>
+<section data-i="12" id="staff">
+<p class="eyebrow">Үлгі деректер · 4</p>
+<h2>Мұғалімнің де күйі маңызды</h2>
+<div class="row" style="gap:64px;align-items:flex-start">
+<svg aria-label="Мұғалімдер сауалнамасы, 21 жауап, 1–5 шкала: шаршау 2,95, жүктеме 3,62, қанағат 3,48" viewBox="0 0 1000 380" width="1000" height="380"><line x1="300" x2="300" y1="10" y2="300" stroke="#DDD8CC"/><text x="300" y="340" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">1</text><line x1="460" x2="460" y1="10" y2="300" stroke="#DDD8CC"/><text x="460" y="340" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">2</text><line x1="620" x2="620" y1="10" y2="300" stroke="#DDD8CC"/><text x="620" y="340" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">3</text><line x1="780" x2="780" y1="10" y2="300" stroke="#DDD8CC"/><text x="780" y="340" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">4</text><line x1="940" x2="940" y1="10" y2="300" stroke="#DDD8CC"/><text x="940" y="340" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#4A5568">5</text><line x1="716" x2="716" y1="0" y2="300" stroke="#B9413A" stroke-width="3" stroke-dasharray="8 6"/><text x="724" y="372" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1E2A3A">шаршау шегі 3,6</text><text x="0" y="72" font-family="Inter, Arial, sans-serif" font-size="28" fill="#1E2A3A">Шаршау</text><rect x="300" y="42" width="312" height="48" rx="4" fill="#1F7A75"/><text x="598" y="76" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#F6F4EF">2,95</text><text x="0" y="167" font-family="Inter, Arial, sans-serif" font-size="28" fill="#1E2A3A">Жұмыс жүктемесі</text><rect x="300" y="137" width="419" height="48" rx="4" fill="#1F7A75"/><text x="705" y="171" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#F6F4EF">3,62</text><text x="0" y="262" font-family="Inter, Arial, sans-serif" font-size="28" fill="#1E2A3A">Жұмыстан қанағат</text><rect x="300" y="232" width="397" height="48" rx="4" fill="#1F7A75"/><text x="683" y="266" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#F6F4EF">3,48</text></svg>
+<div class="col" style="flex:1;gap:24px">
+<p><b>21 мұғалім</b> аптасына бір рет үш сұраққа анонимді жауап береді.</p>
+<p>Шаршау 2,95, шектен (3,6) төмен. Бірақ жүктеме ең жоғары көрсеткіш (3,62): оны әкімшілікпен талқылаймыз.</p><p>Шаршау 3,6-дан асса, платформа ұжымға қалпына келу сағатын ұсынады.</p>
+<p class="small">5 жауаптан аз болса, нәтиже көрсетілмейді.</p>
+</div>
+</div>
+<p class="source">Дереккөз: сайттағы жасанды үлгі деректер, 14.12.2026 аптасы, 21 жауап. 1 = мүлдем жоқ / жеңіл, 5 = өте қатты / толық.</p>
+
+</section>
+<section data-i="13" id="ethics" class="dark">
+<p class="eyebrow">Этика</p>
+<h2>Бақылау емес, қамқорлық</h2>
+<div class="row" style="gap:48px">
+<div class="card"><h3>Біз жасамаймыз</h3>
+<ul style="margin:0;padding-left:32px;font-size:28px;line-height:1.5;color:#C9D6DF">
+<li>Чат пен әлеуметтік желіні аңдымаймыз</li>
+<li>Жасанды интеллект «диагноз» қоймайды</li>
+<li>Суицид туралы тікелей сауалнама жоқ: ол тек жеке әңгімеде</li>
+<li>Сыныптарды рейтингке салмаймыз</li>
+</ul></div>
+<div class="card"><h3>Біз қорғаймыз</h3>
+<ul style="margin:0;padding-left:32px;font-size:28px;line-height:1.5;color:#C9D6DF">
+<li>Аты-жөні орнына код</li>
+<li>Деректер мектеп компьютерінде қалады, сыртқа жіберілмейді</li>
+<li>5 жауаптан аз топтың нәтижесі жасырылады</li>
+<li>Ата-ананың келісімі (ҚР «Дербес деректер туралы» Заңы)</li>
+</ul></div>
+</div>
+
+</section>
+<section data-i="14" id="evidence">
+<p class="eyebrow">Ғылыми негіз</p>
+<h2>Идея зерттеулерге сүйенеді</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="card"><h3>Қатысу мен үлгерім</h3><p>Оқудан қалудың ең күшті ерте белгілері. <span class="source">Balfanz, Johns Hopkins, ABC моделі</span></p></div>
+<div class="card"><h3>Белгі + әрекет</h3><p>Әрекетсіз «тізім» нәтиже бермейді, сондықтан әр белгіге жоспар. <span class="source">Harvard CEPR</span></p></div>
+<div class="card"><h3>Сенетін ересек</h3><p>Мектепке байланыстылық жасөспірімді қорғайды. <span class="source">CDC, MMWR 2024</span></p></div>
+<div class="card"><h3>Әлеуметтік-эмоциялық оқыту</h3><p>213 бағдарлама, 270 000+ оқушы: үлгерім 11 пайыздық бірлікке өсті. <span class="source">Durlak және т.б., 2011</span></p></div>
+</div>
+
+</section>
+<section data-i="15" id="effect">
+<p class="eyebrow">Тиімділік</p>
+<h2>Не өзгереді</h2>
+<table>
+<tr><th style="width:400px"></th><th>Бұрын</th><th>«Жан радарымен»</th></tr>
+<tr><td><b>Мәселені байқау</b></td><td>Тоқсан соңында, кеш</td><td class="accent"><b>Апта сайын</b></td></tr>
+<tr><td><b>Кім көреді</b></td><td>Әркім бір бөлшекті</td><td class="accent"><b>Бір ортақ көрініс</b></td></tr>
+<tr><td><b>Белгіден кейін</b></td><td>«Айтылды да, ұмытылды»</td><td class="accent"><b>Жауапты адам + мерзім</b></td></tr>
+<tr><td><b>Психолог уақыты</b></td><td>Барлығына бірдей бөлінеді</td><td class="accent"><b>Ең мұқтаж 5–20%-ға</b></td></tr>
+</table>
+<p class="source">Үлгі деректе (294 оқушы, 15 күн): күн сайын орта есеппен 87% белгі қойды, 45 оқушы қолдау кезегіне түсті. Пилот нәтижесі: [__] сынып, [__] оқушы, белгі қою [__]%.</p>
+
+</section>
+<section data-i="16" id="adopt" style="flex-direction:row;gap:96px;align-items:center" data-transition="fade">
+<div class="col" style="flex:1;gap:28px">
+<p class="eyebrow">Кез келген мектеп бастай алады</p>
+<h2>Бір аптада, тегін</h2>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">1</p><p>Сайтты ашу: орнатусыз, тіркелусіз</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">2</p><p>Google Form қосып, QR карточкаларды басып шығару</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">3</p><p>Мұғалімдер Білім Класстан Excel жүктейді</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><p class="tag g" style="flex:none">4</p><p>Жұма сайын 15 минут: тізім, жоспар, мерзім</p></div>
+</div>
+<div class="col" style="align-items:center;gap:20px;flex:none">
+<div style="background:#FBFAF6;border:2px solid #E2DED3;border-radius:24px;padding:24px"><svg aria-label="Сайтқа апаратын QR код" viewBox="-2 -2 37 37" width="300" height="300"><rect x="-2" y="-2" width="37" height="37" fill="#FBFAF6"/><path fill="#1E2A3A" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM31 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM1 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM1 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM32 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM9 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg></div>
+<p class="small" style="text-align:center">dauletbayevaarshat-cyber.github.io<br>/jan-radar</p>
+</div>
+
+</section>
+<section data-i="17" id="achieve">
+<p class="eyebrow">Жеке жетістіктер</p>
+<h2>Автор туралы</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div class="card"><p class="num">[__]</p><h3>Біліктілік санаты</h3><p>[санат, жылы]</p></div>
+<div class="card"><p class="num">[__]</p><h3>Еңбек өтілі</h3><p>[жыл, оның ішінде психолог ретінде]</p></div>
+<div class="card"><p class="num">[__]</p><h3>Байқаулар</h3><p>[атауы, деңгейі, орны]</p></div>
+<div class="card"><p class="num">[__]</p><h3>Жарияланымдар</h3><p>[мақала, басылым, жылы]</p></div>
+<div class="card"><p class="num">[__]</p><h3>Курстар</h3><p>[біліктілікті арттыру курстары]</p></div>
+<div class="card"><p class="num">[__]</p><h3>Оқушылар жетістігі</h3><p>[жоба, олимпиада, нәтиже]</p></div>
+</div>
+
+</section>
+<section data-i="18" id="close" class="dark" style="justify-content:center;gap:48px">
+<div class="sweep" style="left:1380px;top:580px;width:640px;height:640px"></div><svg aria-label="Радар белгісі" viewBox="0 0 600 600" width="640" height="640" style="position:absolute;right:-100px;bottom:-140px;opacity:.6"><circle cx="300" cy="300" r="290" fill="none" stroke="#34485F" stroke-width="3"/><circle cx="300" cy="300" r="190" fill="none" stroke="#34485F" stroke-width="3"/><circle cx="300" cy="300" r="90" fill="none" stroke="#34485F" stroke-width="3"/><circle cx="300" cy="300" r="12" fill="#6FD3C8"/></svg>
+<p class="eyebrow rise">Таратуға лайық идея</p>
+<h1 class="rise d1" style="width:1500px;font-size:96px">Бала үнсіз қалғанда, мектеп оны естуі керек</h1>
+<p class="lead rise d2">Рахмет!</p>
+<p class="rise d3">dauletbayevaarshat-cyber.github.io/jan-radar</p>
+
+</section>
+<section data-i="19" id="app-mood">
+<p class="eyebrow">Қосымша · сұрақтарға жауап</p>
+<h2>3 839 көңіл-күй белгісі</h2>
+<div class="row" style="gap:64px;align-items:flex-start">
+<div class="col" style="gap:8px"><svg aria-label="Көңіл-күй бағаларының бөлінуі, 3839 жауап: 1 — 35, 2 — 129, 3 — 893, 4 — 2199, 5 — 583" viewBox="0 0 860 470" width="860" height="470"><rect x="40" y="395" width="120" height="5" rx="4" fill="#B9413A"/><text x="100" y="381" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1E2A3A">0,9%</text><text x="100" y="446" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#4A5568">1</text><rect x="205" y="380" width="120" height="20" rx="4" fill="#B9413A"/><text x="265" y="366" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1E2A3A">3,4%</text><text x="265" y="446" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#4A5568">2</text><rect x="370" y="262" width="120" height="138" rx="4" fill="#1F7A75"/><text x="430" y="248" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1E2A3A">23,3%</text><text x="430" y="446" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#4A5568">3</text><rect x="535" y="60" width="120" height="340" rx="4" fill="#1F7A75"/><text x="595" y="46" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1E2A3A">57,3%</text><text x="595" y="446" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#4A5568">4</text><rect x="700" y="310" width="120" height="90" rx="4" fill="#1F7A75"/><text x="760" y="296" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1E2A3A">15,2%</text><text x="760" y="446" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#4A5568">5</text><line x1="20" x2="850" y1="400" y2="400" stroke="#1E2A3A" stroke-width="2"/></svg><p class="small">Көңіл-күй, 1 = өте нашар, 5 = өте жақсы. Қызыл баған: 1–2 балл (4,3%).</p></div>
+<div class="col" style="flex:1"><h3>Жиі аталған сезімдер</h3><table><tr><td>тыныш</td><td style="text-align:right"><b>830</b></td></tr><tr><td>ризамын</td><td style="text-align:right"><b>752</b></td></tr><tr><td>жақсы</td><td style="text-align:right"><b>611</b></td></tr><tr><td>сенімді</td><td style="text-align:right"><b>560</b></td></tr><tr><td>шаршаңқы</td><td style="text-align:right"><b>247</b></td></tr><tr><td>ойлы</td><td style="text-align:right"><b>241</b></td></tr></table></div>
+</div>
+<p class="source">Төмен бағаның себептері (1–2 балл): үй 38, ұйқы 33, достар 32, сабақ 31, денсаулық 30. Дереккөз: сайттағы жасанды үлгі деректер.</p>
+
+</section>
+<section data-i="20" id="app-classes" style="gap:28px">
+<p class="eyebrow">Қосымша · сұрақтарға жауап</p>
+<h2>Сыныптар бойынша көрініс</h2>
+<svg aria-label="Сыныптар бойынша деңгейлер, әр сыныпта 21 оқушы. Ең көп қызыл: 5А, 6А, 11А — 3-тен" viewBox="0 0 1664 530" width="1664" height="530"><rect x="40" y="159" width="84" height="270" rx="3" fill="#2F7D53"/><rect x="40" y="108" width="84" height="49" rx="3" fill="#C98A1B"/><rect x="40" y="74" width="84" height="32" rx="3" fill="#B9413A"/><text x="82" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">3 / 2</text><text x="82" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">1А</text><rect x="156" y="176" width="84" height="253" rx="3" fill="#2F7D53"/><rect x="156" y="108" width="84" height="66" rx="3" fill="#C98A1B"/><rect x="156" y="74" width="84" height="32" rx="3" fill="#B9413A"/><text x="198" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">4 / 2</text><text x="198" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">2А</text><rect x="272" y="108" width="84" height="321" rx="3" fill="#2F7D53"/><rect x="272" y="74" width="84" height="32" rx="3" fill="#C98A1B"/><text x="314" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">2 / 0</text><text x="314" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">3А</text><rect x="388" y="108" width="84" height="321" rx="3" fill="#2F7D53"/><rect x="388" y="91" width="84" height="15" rx="3" fill="#C98A1B"/><rect x="388" y="74" width="84" height="15" rx="3" fill="#B9413A"/><text x="430" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">1 / 1</text><text x="430" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">4А</text><rect x="504" y="176" width="84" height="253" rx="3" fill="#2F7D53"/><rect x="504" y="125" width="84" height="49" rx="3" fill="#C98A1B"/><rect x="504" y="74" width="84" height="49" rx="3" fill="#B9413A"/><text x="546" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">3 / 3</text><text x="546" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">5А</text><rect x="620" y="125" width="84" height="304" rx="3" fill="#2F7D53"/><rect x="620" y="74" width="84" height="49" rx="3" fill="#C98A1B"/><text x="662" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">3 / 0</text><text x="662" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">5Ә</text><rect x="736" y="159" width="84" height="270" rx="3" fill="#2F7D53"/><rect x="736" y="125" width="84" height="32" rx="3" fill="#C98A1B"/><rect x="736" y="74" width="84" height="49" rx="3" fill="#B9413A"/><text x="778" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">2 / 3</text><text x="778" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">6А</text><rect x="852" y="91" width="84" height="338" rx="3" fill="#2F7D53"/><rect x="852" y="74" width="84" height="15" rx="3" fill="#B9413A"/><text x="894" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">0 / 1</text><text x="894" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">7А</text><rect x="968" y="142" width="84" height="287" rx="3" fill="#2F7D53"/><rect x="968" y="108" width="84" height="32" rx="3" fill="#C98A1B"/><rect x="968" y="74" width="84" height="32" rx="3" fill="#B9413A"/><text x="1010" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">2 / 2</text><text x="1010" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">7Ә</text><rect x="1084" y="142" width="84" height="287" rx="3" fill="#2F7D53"/><rect x="1084" y="108" width="84" height="32" rx="3" fill="#C98A1B"/><rect x="1084" y="74" width="84" height="32" rx="3" fill="#B9413A"/><text x="1126" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">2 / 2</text><text x="1126" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">8А</text><rect x="1200" y="91" width="84" height="338" rx="3" fill="#2F7D53"/><rect x="1200" y="74" width="84" height="15" rx="3" fill="#B9413A"/><text x="1242" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">0 / 1</text><text x="1242" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">9А</text><rect x="1316" y="91" width="84" height="338" rx="3" fill="#2F7D53"/><rect x="1316" y="74" width="84" height="15" rx="3" fill="#B9413A"/><text x="1358" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">0 / 1</text><text x="1358" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">9Ә</text><rect x="1432" y="91" width="84" height="338" rx="3" fill="#2F7D53"/><rect x="1432" y="74" width="84" height="15" rx="3" fill="#C98A1B"/><text x="1474" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">1 / 0</text><text x="1474" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">10А</text><rect x="1548" y="142" width="84" height="287" rx="3" fill="#2F7D53"/><rect x="1548" y="125" width="84" height="15" rx="3" fill="#C98A1B"/><rect x="1548" y="74" width="84" height="49" rx="3" fill="#B9413A"/><text x="1590" y="59" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E2A3A">1 / 3</text><text x="1590" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#1E2A3A">11А</text><text x="40" y="522" font-family="Inter, Arial, sans-serif" font-size="24" fill="#4A5568">Бағанның үстінде: сары / қызыл оқушылар саны</text><rect x="1100" y="500" width="28" height="28" rx="4" fill="#2F7D53"/><text x="1140" y="523" font-family="Inter, Arial, sans-serif" font-size="24" fill="#1E2A3A">Жасыл</text><rect x="1290" y="500" width="28" height="28" rx="4" fill="#C98A1B"/><text x="1330" y="523" font-family="Inter, Arial, sans-serif" font-size="24" fill="#1E2A3A">Сары</text><rect x="1480" y="500" width="28" height="28" rx="4" fill="#B9413A"/><text x="1520" y="523" font-family="Inter, Arial, sans-serif" font-size="24" fill="#1E2A3A">Қызыл</text></svg>
+<p>5А, 6А және 11А сыныптарында 3 қызыл деңгейлі оқушыдан бар: бұл сыныптарда сынып жетекшімен бірге топтық жұмыс жоспарланады.</p>
+
+</section>
+<section data-i="21" id="app-pulse">
+<p class="eyebrow">Қосымша · сұрақтарға жауап</p>
+<h2>Апталық екі сұрақтың нәтижесі</h2>
+<div class="row" style="gap:40px">
+<div class="card"><p class="num" style="font-size:120px;color:#C98A1B">29</p><h3>оқушы (9,9%)</h3><p>«Мектепте сенетін ересек бар ма?» деген сұраққа <b>«жоқ»</b> деді. Сынып жетекші олармен жақынырақ байланыс орнатады.</p></div>
+<div class="card"><p class="num" style="font-size:120px;color:#B9413A">19</p><h3>оқушы (6,5%)</h3><p>«Біреу саған әдейі зиян келтірді ме?» деген сұраққа <b>«иә»</b> деді. Бұл буллинг белгісі: оқушы кемінде сары деңгейге түседі.</p></div>
+<div class="card"><p class="num" style="font-size:120px;color:#B9413A">4</p><h3>оқушыда екеуі де</h3><p>Сенетін ересегі жоқ және зиян көрген. Бұл ең осал топ, оларға бірінші кезекте назар аударылады.</p></div>
+</div>
+<p class="source">294 оқушының жауабы. Дереккөз: сайттағы жасанды үлгі деректер.</p>
+
+</section>
+</div></div>
+<div id="notes"><h4>Қорғау сөзі</h4><div id="nt"></div></div>
+<footer><button class="arr" id="prev" aria-label="Алдыңғы">‹</button><span id="cnt"></span><button class="arr" id="next" aria-label="Келесі">›</button><div class="bar"><b id="pb"></b></div><span class="hint">← → ауыстыру · N сөз · F толық экран</span></footer>
+<script>
+const NOTES=["Қайырлы күн, құрметті әділқазылар, қадірлі әріптестер! Менің атым [Аты-жөні], мен [Мектеп атауы] мектебінің педагог-психологымын. Бүгін сіздерге «Жан радары» деген идеямды ұсынамын. Бұл баланың үнсіз белгісін ерте байқауға көмектесетін қарапайым әдіс және тегін платформа.", "Біздің мектепте 300-ге жуық оқушы бар, ал психолог біреу. Мен әр баламен апта сайын сөйлесе алмаймын. Бірақ бір нәрсені анық білемін: бала қиналғанда бірден айтпайды. Ол алдымен үнсіз белгі береді.", "Елестетіп көріңізші: сегізінші сынып оқушысы. Бір аптада екі сабақ жіберді, оны сынып жетекші байқады. Математикадан бағасы 7-ден 4-ке түсті, оны пән мұғалімі байқады. Дәлізде жалғыз жүр, оны мен байқадым. Әрқайсымыз бір бөлшекті көрдік. Бірақ толық суретті ешкім көрмеді. Қазақстанда бір психологқа орта есеппен 300-ден астам оқушы келеді. Сондықтан бізге ерте белгілерді біріктіретін жүйе керек.", "Сондықтан менің идеям қарапайым: «Үш сигнал» ережесі. Оқушының көңіл-күйі, сабаққа қатысуы және бағасы бір көріністе біріктіріледі. Бір сигнал кездейсоқтық болуы мүмкін. Екі сигнал болса, назар аударамыз. Үш сигнал болса, әрекет етеміз.", "Жобаның мақсаты: қолдауға мұқтаж оқушыны ерте анықтап, оған уақытылы көмек ұйымдастыру. Ол үшін бес міндет қойдым. Оқушы апта сайын 30 секундта көңіл-күйін белгілейді. Мұғалімдердің Білім Класстағы бағалары мен қатысу деректері бір кестеге біріктіріледі. Бағдаршам қолдау деңгейін көрсетеді. Әр белгіге жауапты адам мен мерзім бекітіледі. Ал мұғалімдердің күйі де ескеріледі, өйткені шаршаған мұғалім баланы байқай алмайды.", "Жүйе аптасына бір цикл бойынша жұмыс істейді. Бірінші: оқушы жеке QR карточкасын сканерлеп, 30 секундта көңіл-күйін белгілейді. Екінші: мұғалім Білім Класстан Excel файлын жүктейді, қосымша жұмыс жоқ. Үшінші: платформа үш сигналды санап, бағдаршам түсін береді. Төртінші: жұма сайын психолог пен сынып жетекші 15 минут отырып, кімге қандай көмек керегін шешеді.", "Бағдаршамның әр түсіне нақты әрекет бекітілген. Жасыл деңгей: бір сигнал не сигнал жоқ, бұл оқушылардың шамамен 80 пайызы, оларға жалпы қолдау жеткілікті. Сары деңгей: екі сигнал немесе буллинг белгісі, шамамен 15 пайыз, сынып жетекші сөйлесіп, екі апта бақылайды. Қызыл деңгей: үш сигнал, «Көмек керек» батырмасы немесе бес күн қатарынан өте төмен көңіл-күй. Бұл шамамен 5 пайыз, оларға психолог жеке көмек береді. Осылайша менің уақытым ең мұқтаж балаларға жұмсалады.", "Бұл платформаның психолог панелі. Мұнда жасанды үлгі деректер көрсетілген, нақты оқушылар емес. Бір экранда бүкіл мектеп көрінеді: қанша оқушы белгі қойды, кім жасыл, кім сары, кім қызыл деңгейде. Төменде қолдау кезегі тұр. Әр жолда оқушының аты емес, коды көрсетіледі, және әр белгінің жанында жауапты адам мен мерзім жазылады.", "Оқушы жағынан бәрі 30 секундқа созылады. Оның жеке QR карточкасы бар, онда аты емес, тек коды тұр. Оқушы көңіл-күйін бестен бірге дейін белгілейді, сезімін сөзбен атайды. Аптасына бір рет екі сұрақ қойылады: мектепте сенетін ересек бар ма және біреу саған әдейі зиян келтірді ме. Ал «Көмек керек» батырмасын басса, оқушы бірден психологтың тізіміне түседі. Сенім телефоны 150 әрдайым көрініп тұрады.", "Енді сайттағы үлгі деректерді көрейік. Бұл нақты оқушылар емес, жасанды мысал: 14 сынып, 294 оқушы, үш апта. Бағдаршам оқушылардың 85 пайызын жасыл, 8 пайызын сары, 7 пайызын қызыл деп көрсетті. Яғни психолог 294 баланың бәрімен емес, ең алдымен 21 баламен жеке жұмыс істейді. Бұл көп деңгейлі қолдау моделінің күтілетін үлесіне жақын.", "Платформа тек жеке оқушыны емес, бүкіл мектептің күйін де көрсетеді. Үлгіде орташа көңіл-күй тоқсан соңында бір аптада 3,95-тен 3,65-ке түсті. Бұл кезде бір баламен емес, бүкіл мектеппен жұмыс керек: жиынтық бағалау кезеңінде стресспен жұмыс сабағы өткіземіз.", "Сигналдар бөлек қаралса, тек көңіл-күй бойынша 33 оқушы «күдікті» болар еді. Ереже оларды сүзеді: 18 оқушыда екі сигнал бар, 15 оқушыда үшеуі де бар. Ал «Көмек керек» батырмасын басқан 8 оқушы ешқандай есепсіз бірден психологқа түседі.", "Шаршаған мұғалім баланың белгісін байқамайды. Сондықтан мұғалімдер де аптасына бір рет үш сұраққа анонимді жауап береді. Үлгіде 21 мұғалімнің шаршауы шектен төмен, бірақ жүктеме ең жоғары көрсеткіш болды. Мұны әкімшілікпен бірге талқылап, ұжымға қолдау шарасын жоспарлаймыз.", "Мұндай жүйеде ең маңызды сұрақ: бұл бақылау ма, әлде қамқорлық па? Біз оқушының чатын, әлеуметтік желісін аңдымаймыз. Жасанды интеллект диагноз қоймайды, шешімді адам қабылдайды. Суицид туралы сұрақ сауалнамада емес, тек психологтың жеке әңгімесінде қойылады. Деректер мектеп компьютерінде қалады, оқушы аты орнына код қолданылады, ал бестен аз жауап болса, нәтиже көрсетілмейді. Әрине, ата-ананың келісімі алынады.", "Бұл идея зерттеулерге сүйенеді. Джонс Хопкинс университетінің зерттеулері қатысу мен үлгерімнің төмендеуі ең күшті ерте белгі екенін көрсетті. Гарвардтың зерттеуі ескертеді: әрекетсіз белгі нәтиже бермейді, сондықтан біздің жүйеде әр белгіге жоспар міндетті. АҚШ-тың ауруларды бақылау орталығы мектепте сенетін ересектің болуы жасөспірімді қорғайтынын дәлелдеді. Ал 270 мыңнан астам оқушыны қамтыған мета-талдау эмоциялық қолдау үлгерімді де көтеретінін көрсетті.", "Не өзгереді? Бұрын мәселені тоқсан соңында, бағалар шыққанда байқайтынбыз. Енді апта сайын көреміз. Бұрын әркім бір бөлшекті көретін, енді бәрі бір көріністі көреді. Бұрын белгі айтылып, ұмытылатын, енді әр белгіге жауапты адам мен мерзім бар. Ал психологтың уақыты ең мұқтаж балаларға жұмсалады. Үлгі деректе оқушылардың 87 пайызы күн сайын белгі қойды, ал 45 оқушы қолдау кезегіне түсті. [Пилот нәтижесі болса, осы жерде айтыңыз.]", "Ең бастысы, бұл идеяны кез келген мектеп бір аптада бастай алады. Платформа тегін, орнатуды қажет етпейді. Google Form қосып, QR карточкаларды басып шығарасыз. Мұғалімдер Білім Класстан Excel файлын жүктейді. Ал жұма сайын 15 минут отырыс жеткілікті. Сайттың сілтемесі экранда тұр, QR кодты сканерлеп, қазір-ақ көре аласыздар.", "Өзім туралы қысқаша: мен [__] жыл педагог-психолог болып жұмыс істеймін, [санат] санатым бар. [Негізгі 2–3 жетістікті атаңыз: байқаулар, жарияланымдар, курстар.] «Жан радары» менің күнделікті тәжірибемнен туған идея.", "Қорыта айтқанда, бала өз қиындығын әрдайым сөзбен айта бермейді. Бірақ оның көңіл-күйі, сабаққа қатысуы және бағасы бізге белгі береді. «Жан радары» осы белгілерді біріктіреді, ал шешімді адам қабылдайды. Бала үнсіз қалғанда, мектеп оны естуі керек. Назарларыңызға рахмет!", "Қосымша слайд, сұрақ қойылса көрсетемін. 15 күнде 3839 белгі жиналды. Жауаптардың 4,3 пайызы ғана 1–2 балл, яғни төмен көңіл-күй сирек кездеседі, бірақ оны дәл сол оқушы бойынша көреміз. Оқушылар сезімін сөзбен атауды үйренеді: тыныш, ризамын, шаршаңқы.", "Қосымша слайд. Әр сыныпта 21 оқушы. Психолог қай сыныпта қолдау көбірек керегін бірден көреді: үлгіде 5А, 6А және 11А сыныптарында үш қызыл деңгейлі оқушыдан бар. Сынып жетекшіге жеке баға емес, тек жиынтық көрсетіледі.", "Қосымша слайд. Апта сайын екі сұрақ қойылады. Үлгіде 29 оқушы мектепте сенетін ересек жоқ деді, 19 оқушы біреу әдейі зиян келтірді деді. Ал 4 оқушыда екеуі де бар, бұл ең осал топ."];
+const S=[...document.querySelectorAll('#stage>section')],N=S.length,st=document.getElementById('stage'),vp=document.getElementById('vp');
+let cur=0;
+function fit(){const r=vp.getBoundingClientRect();const k=Math.min(r.width/1920,r.height/1080)*(document.body.classList.contains('fs')?1:.96);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+function go(i){i=Math.max(0,Math.min(N-1,i));S[cur].classList.remove('active');void S[i].offsetWidth;S[i].classList.add('active');cur=i;
+document.getElementById('cnt').textContent=(i+1)+' / '+N;document.getElementById('pb').style.width=((i+1)/N*100)+'%';
+document.getElementById('nt').textContent=NOTES[i]||'—';
+const bs=[...document.querySelectorAll('#nav button')];bs.forEach(b=>b.classList.remove('on'));let on=null;bs.forEach(b=>{if(+b.dataset.go<=i)on=b});on&&on.classList.add('on');
+history.replaceState(null,'','#'+(i+1))}
+document.getElementById('nav').onclick=e=>{const b=e.target.closest('button');b&&go(+b.dataset.go)};
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+const bN=document.getElementById('bN'),bF=document.getElementById('bF');
+bN.onclick=()=>{document.getElementById('notes').classList.toggle('on');bN.classList.toggle('on')};
+bF.onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);bF.classList.toggle('on',!!document.fullscreenElement);fit()});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const k=e.key;
+if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='n'||k==='N'||k==='т'||k==='Т')bN.click();else if(k==='f'||k==='F'||k==='а'||k==='А')bF.click()});
+let tx=null;vp.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});vp.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+addEventListener('resize',fit);fit();go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script></body></html>
