@@ -486,13 +486,13 @@ function gen(){
  const boys=['Әли','Нұрасыл','Ерасыл','Алихан','Темірлан','Санжар','Дінмұхаммед','Айбар','Мирас','Нұрислам','Арсен','Ислам','Бекзат','Ернұр','Әмір','Абылай','Жансұлтан','Рамазан','Дамир','Ақжол'];
  const girls=['Аружан','Айару','Томирис','Жансая','Інжу','Аяулым','Медина','Әсел','Дана','Сезім','Айлин','Камила','Назерке','Нұрай','Ақбота','Мейіржан','Айгерім','Зере','Жібек','Аида'];
  const sur='АБДЕЖИКМНОРСТҚӘ'.split('');
- const classes=['1А','2А','3А','4А','5А','5Ә','6А','7А','7Ә','8А','9А','9Ә','10А','11А'];
+ const CL=[['1А',13],['1Ә',15],['2А',16],['2Ә',15],['3А',14],['3Ә',14],['4А',11],['4Ә',20],['5А',15],['5Ә',15],['6А',11],['6Ә',15],['7А',11],['7Ә',13],['8А',17],['9А',10],['9Ә',11],['10А',14],['10Ә',13],['11А',12],['11Ә',11]];
  const days=schoolDays(15);const wk=[...new Set(days.map(weekKey))].slice(-3);
  const S={students:[],days,weeks:wk.map(w=>dm(w)+' аптасы'),mood:{},abs:{},grd:{},pulse:{},box:[],sample:true};
  const W=m=>{const a=WORDS[m];const o=[pick(a)];if(r()<.4){const b=pick(a);if(b!==o[0])o.push(b)}return o};
  const R=m=>{if(m>=4&&r()<.5)return[];const a=m<=2?['сабақ','достар','үй','ұйқы','денсаулық']:['достар','сабақ','үй','ұйқы'];return[pick(a)]};
  const used=new Set();let n=0;
- for(const c of classes)for(let i=0;i<21;i++){
+ for(const [c,cn] of CL)for(let i=0;i<cn;i++){
   const id='s'+(++n);let code;do{code=c+'-'+[0,0,0].map(()=>ALPH[Math.floor(r()*ALPH.length)]).join('')}while(used.has(code));used.add(code);
   S.students.push({id,cls:c,code,name:(r()<.5?pick(girls):pick(boys))+' '+pick(sur)+'.'});
   const x=r();const type=x<.025?'crisis':x<.11?'decline':x<.17?'improve':'ok';
