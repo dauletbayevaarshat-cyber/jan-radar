@@ -43,6 +43,8 @@ h3{font-size:19px;margin:0 0 10px;font-weight:700}
 button,.btn{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}a.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+body.kiosk header,body.kiosk .line{display:none}#kiosk{padding-top:16px}#kiosk .foot{max-width:460px;margin:14px auto 0;text-align:center;font-size:14px;color:var(--mute)}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 button.link{border:0;background:none;color:var(--blue);padding:4px 0;min-height:0;text-decoration:underline}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
@@ -194,7 +196,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 
 <section id="student">
  <h2>Оқушының күнделікті белгісі</h2>
- <p class="note">Бұл экран оқушы QR-карточканы сканерлегенде ашылатын Google Form-ның қалай көрінетінін көрсетеді. Бір белгі шамамен 10 секунд алады. Демода оқушы тізімнен таңдалады.</p>
+ <p class="note">Бұл экран оқушы QR-карточканы сканерлегенде ашылатын сауалнаманың қалай көрінетінін көрсетеді. Бір белгі шамамен 10 секунд алады. Демода оқушы тізімнен таңдалады.</p>
  <div class="two" style="max-width:460px;margin:0 auto 14px">
   <div><label for="sc">Сынып</label><select id="sc"></select></div>
   <div><label for="sn">Оқушы</label><select id="sn"></select></div>
@@ -258,28 +260,31 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 
 <section id="access">
  <h2>Оқушылар мен мұғалімдер қалай кіреді</h2>
- <p class="note">Ұсынылатын тәсіл: әр оқушыға жеке QR-карточка беріледі. Карточканы сканерлегенде Google Form ашылады, оқушының коды онда алдын ала толтырылған болады. Атын жазудың, құпиясөз енгізудің немесе бағдарлама орнатудың қажеті жоқ.</p>
+ <p class="note">Ұсынылатын тәсіл: әр оқушыға жеке QR-карточка беріледі. Карточканы сканерлегенде осы сайттағы сауалнама ашылады, оқушының коды QR-дың ішінде болады. Кодты жаттаудың, құпиясөз енгізудің немесе бағдарлама орнатудың қажеті жоқ. Карточкасы жоқ оқушы сынып постеріндегі QR-ды сканерлеп, сыныбы мен аты-жөнін жазады.</p>
  <div class="opt">
   <div class="rec"><span class="tag">Ұсынылады</span><h3>Жеке QR-карточка</h3>5–11 сыныптарға арналған. Оқушы телефон камерасымен сканерлейді, белгі қою 10 секунд алады. Картада аты мен коды жазылады. Код кездейсоқ жасалғандықтан, оны біреу болжап таба алмайды.</div>
   <div><h3>Сынып постері және код</h3>Карточкасын жоғалтқан немесе ұмытқан оқушыларға арналған. Сыныптағы ортақ QR-ды сканерлеп, кодын өзі жазады.</div>
   <div><h3>Сынып планшеті</h3>1–4 сыныптарға арналған. Мұғалім планшетте форманы ашады, бала смайликті өзі басады. Кіші жастағы балаларға жеке телефон қажет емес.</div>
   <div><h3>Мұғалімдер</h3>Ұжым пульсі бөлек анонимді формамен жүргізіледі, оның QR-постері мұғалімдер бөлмесіне ілінеді. Сынып жетекшісі платформаға кірмейді, есепті психологтан алады.</div>
  </div>
- <p class="note" style="margin-top:14px">Неге Білім Класс логині емес? Біздің білуімізше, Білім Класс сыртқы қосымшаларға кіру мүмкіндігін ашық түрде бермейді. Сондықтан пилот кезеңінде одан тек журналдың Excel файлы алынады. Неге оқушының аты емес? Код арқылы оқушы өз атын жазбайды, ал кодтың кімге тиесілі екенін тек психолог біледі.</p>
+ <p class="note" style="margin-top:14px">Неге Білім Класс логині емес? Біздің білуімізше, Білім Класс сыртқы қосымшаларға кіру мүмкіндігін ашық түрде бермейді. Сондықтан пилот кезеңінде одан тек журналдың Excel файлы алынады. Неге жеке карточка ұсынылады? Атты кез келген адам жаза алады, ал QR-дағы кодты тек карточка иесі біледі. Сондықтан атпен кіру карточкасы жоқ оқушыларға арналған қосалқы жол. Аты-жөні жазылған жауаптарды тек психолог көреді.</p>
 
  <div class="grid" style="margin-top:22px">
   <div>
    <h3>1. Google Form жасаңыз</h3>
    <pre id="fspec"></pre>
    <button id="fcp">Форма сұрақтарын көшіру</button>
-   <h3 style="margin-top:24px">2. Алдын ала толтырылған сілтемені қойыңыз</h3>
+   <h3 style="margin-top:24px">2. Форманы сайтқа қосыңыз</h3>
    <ol>
     <li>Google Form-да ⋮ (үш нүкте) батырмасын басып, «Алдын ала толтырылған сілтеме алу» пунктін таңдаңыз.</li>
-    <li>«Код» өрісіне латын әріптерімен <b>KOD</b> деп жазыңыз.</li>
+    <li>Өрістерге латын әріптерімен мыналарды жазыңыз: Код – <b>KOD</b>, Сынып – <b>S</b>, Аты-жөні – <b>N</b>, Көңіл-күй – <b>M</b>, Сезім – <b>W</b>, Себеп – <b>R</b>, Психолог – <b>H</b>, Ересек – <b>A</b>, Ренжіту – <b>U</b>.</li>
     <li>«Сілтеме алу», содан кейін «Сілтемені көшіру» батырмасын басып, сілтемені осы жерге қойыңыз.</li>
    </ol>
+   <p class="note">Сонда QR оқушыны осы сайттағы сауалнамаға апарады, ал жауап Google Form арқылы Google Sheets кестесіне жазылады. Сілтемеде тек KOD болса, QR бұрынғыдай Google Form-ның өзін ашады. Форма қойылмаса, сайттағы сауалнама демо режимде ашылады, жауап ешқайда жіберілмейді.</p>
    <label for="furl">Оқушыларға арналған форманың сілтемесі</label>
-   <input id="furl" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&amp;entry.123=KOD">
+   <input id="furl" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&amp;entry.1=KOD&amp;entry.2=M...">
+   <label for="site">Сайттың мекенжайы (QR осыған апарады)</label>
+   <input id="site" placeholder="https://dauletbayevaarshat-cyber.github.io/jan-radar/">
    <label for="surl">Ұжым пульсі формасының сілтемесі (міндетті емес)</label>
    <input id="surl" placeholder="https://docs.google.com/forms/d/e/.../viewform">
    <button class="pri" id="usave" style="margin-top:10px">Сілтемелерді сақтау</button>
@@ -437,6 +442,11 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <li><a href="https://closegap.org/">Closegap</a> · <a href="https://medicine.yale.edu/news-article/the-how-we-feel-app-helping-emotions-work-for-us-not-against-us/">How We Feel (Yale)</a> · <a href="https://zonesofregulation.com/research/">Zones of Regulation</a></li>
  </ol>
  </div>
+</section>
+
+<section id="kiosk" aria-label="Оқушының күнделікті белгісі">
+ <div class="phone" id="kph"></div>
+ <p class="foot">Жан радары · жауабыңды тек мектеп психологы көреді.<br>Қазір өте қиын болса: <b>111</b> (тегін, тәулік бойы)</p>
 </section>
 
 </div></main>
@@ -641,11 +651,13 @@ function buildReal(){
  for(const r of L.roster){S.students.push({id:r.id,cls:r.cls,name:r.name,code:r.code});S.mood[r.id]={};for(const c of [r.code,...(r.old||[])])cm[c.toUpperCase()]=r.id}
  if(L.csv1){try{
   const rows=parseCSV(L.csv1);const h=rows.shift()||[];
-  const ci={t:col(h,['уақыт','timestamp','отметка','дата','күн']),c:col(h,['сынып','класс']),n:col(h,['код','code']),m:col(h,['көңіл','настроен','mood']),w:col(h,['сезім','чувств']),r:col(h,['себеп','причин']),h:col(h,['психолог']),a:col(h,['ересек','взросл']),u:col(h,['ренжіт','обиж','буллинг'])};
-  if(ci.n<0||ci.m<0)throw new Error('«Код» және «Көңіл-күй» бағандары міндетті.');
+  const ci={t:col(h,['уақыт','timestamp','отметка','дата','күн']),c:col(h,['сынып','класс']),n:col(h,['код','code']),nm:col(h,['аты','имя','фио','name']),m:col(h,['көңіл','настроен','mood']),w:col(h,['сезім','чувств']),r:col(h,['себеп','причин']),h:col(h,['психолог']),a:col(h,['ересек','взросл']),u:col(h,['ренжіт','обиж','буллинг'])};
+  if((ci.n<0&&ci.nm<0)||ci.m<0)throw new Error('«Код» (немесе «Аты-жөні») және «Көңіл-күй» бағандары міндетті.');
   const dset=new Set();const sp=v=>String(v||'').split(/[,;]\s*/).map(x=>x.trim()).filter(Boolean);
   for(const r of rows){const m=parseInt((String(r[ci.m]||'')).match(/[1-5]/)?.[0]);if(!m)continue;const d=ci.t>=0?pDate(r[ci.t]):TODAY;if(!d)continue;
-   const code=String(r[ci.n]||'').trim().toUpperCase().replace(/\s/g,'');if(!code)continue;let id=cm[code];
+   let code=ci.n>=0?String(r[ci.n]||'').trim().toUpperCase().replace(/\s/g,''):'';let id=code?cm[code]:null;
+   if(!code){const nm=ci.nm>=0?String(r[ci.nm]||'').trim():'',cl=ci.c>=0?normCls(r[ci.c]):'';if(!nm)continue;const rr=cl?rosterFind(cl,nkey(nm)):null;
+    if(rr)id=rr.id;else{code=(cl?cl+' ':'')+nm;id=cm['N:'+nkey(code)];if(!id){id='n:'+nkey(code);cm['N:'+nkey(code)]=id;S.students.push({id,cls:cl||'?',name:nm+' (тізімде жоқ)',code:''});S.mood[id]={}}}}
    if(!id){id='c:'+code;cm[code]=id;S.students.push({id,cls:ci.c>=0&&r[ci.c]?normCls(r[ci.c]):(code.split('-')[0]||'?'),name:code+' (тізімде жоқ)',code});S.mood[id]={}}
    dset.add(d);S.mood[id][d]={m,w:ci.w>=0?sp(r[ci.w]):[],rs:ci.r>=0?sp(r[ci.r]):[],h:ci.h>=0&&yes(r[ci.h])};
    const p=S.pulse[id]||{};if(ci.a>=0&&(yes(r[ci.a])||no(r[ci.a])))p.adult=yes(r[ci.a]);if(ci.u>=0&&(yes(r[ci.u])||no(r[ci.u])))p.hurt=yes(r[ci.u]);S.pulse[id]=p}
@@ -856,16 +868,17 @@ $('#ss').onclick=()=>{if(!SA.a||!SA.b||!SA.c)return;L.staff.push({d:TODAY,...SA}
 const FSPEC=`Google Form: «Жан радары: күнделікті белгі»
 Баптаулар: email мекенжайларын жинамау; бір жауаппен шектемеу (форма күн сайын толтырылады).
 
-1. Код (қысқа жауап, міндетті)
-2. Бүгін көңіл-күйің қандай? (бір жауап, міндетті)
-   1 Өте нашар / 2 Нашар / 3 Орташа / 4 Жақсы / 5 Тамаша
-3. Сезіміңді сөзбен ата (бірнеше жауап, 3-ке дейін)
-   мұңды, жалғыз, қорқып тұрмын, ашулы, шаршадым, уайымдап жүрмін, мазасыз, тыныш, жай ғана, ойлы, жақсы, сенімді, ризамын, қуанышты, шабытты, бақытты
-4. Неге байланысты? (бірнеше жауап, міндетті емес)
-   сабақ, достар, үй, денсаулық, ұйқы, телефон/интернет, мұғалім, басқа
-5. Психологпен сөйлескім келеді (Иә / Жоқ)
-6. Мектепте қиын болса, сөйлесе алатын ересек адамың бар ма? (Иә / Жоқ, міндетті емес, дүйсенбі күндері)
-7. Осы аптада біреу сені әдейі ренжітті ме, мазақ етті ме? (Иә / Жоқ, міндетті емес)
+Маңызды: «Google-ға кіруді талап ету» өшірулі болсын. Сұрақтардың бәрі «Қысқа жауап» түрінде болады: оқушы форманы көрмейді, жауапты сайт өзі толтырып жібереді.
+
+1. Код (қысқа жауап): жеке QR-карточкадан келеді
+2. Сынып (қысқа жауап): сынып постерінен кірген оқушы жазады
+3. Аты-жөні (қысқа жауап): сынып постерінен кірген оқушы жазады
+4. Көңіл-күй (қысқа жауап, міндетті): сайт 1–5 санын жазады
+5. Сезім (қысқа жауап): мысалы «мазасыз, шаршаңқы»
+6. Себеп (қысқа жауап): мысалы «сабақ, ұйқы»
+7. Психологпен сөйлесу (қысқа жауап): Иә / Жоқ
+8. Сенімді ересек (қысқа жауап): Иә / Жоқ, бос болуы мүмкін
+9. Ренжіту (қысқа жауап): Иә / Жоқ, бос болуы мүмкін
 
 Форма жіберілгеннен кейінгі мәтін:
 «Рақмет! Сенің жауабыңды тек мектеп психологы көреді. Қазір өте қиын болса: 111 (тегін, тәулік бойы).»
@@ -876,12 +889,26 @@ const FSPEC=`Google Form: «Жан радары: күнделікті белгі
 3. Жұмысыңыздан қаншалықты қанағат алдыңыз? (1–5)`;
 $('#fspec').textContent=FSPEC;
 $('#fcp').onclick=async()=>{$('#fcp').textContent=await copyText(FSPEC)?'Көшірілді':'Мәтінді белгілеп, көшіріңіз'};
-$('#furl').value=L.furl||'';$('#surl').value=L.surl||'';
+$('#furl').value=L.furl||'';$('#surl').value=L.surl||'';$('#site').value=L.site||'';
 const okForm=u=>/^https:\/\/docs\.google\.com\/forms\//.test(u||'');
-$('#usave').onclick=()=>{const u=$('#furl').value.trim(),s=$('#surl').value.trim();const st=$('#ust');
+const FK=['KOD','S','N','M','W','R','H','A','U'];
+function fcfg(u){try{const x=new URL(u);const m=x.pathname.match(/\/forms\/d\/e\/([A-Za-z0-9_-]+)\//);if(!m)return null;const e={};for(const [k,v] of x.searchParams)if(/^entry\.\d+$/.test(k))e[v.trim().toUpperCase()]=k.slice(6);return{fid:m[1],e}}catch(_){return null}}
+const fullCfg=c=>!!(c&&c.e.M&&(c.e.KOD||c.e.N));
+const hx=t=>[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const unhx=h=>{try{if(!/^([0-9a-f]{2})+$/.test(h))return '';return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))}catch(_){return ''}};
+const SITE_DEF='https://dauletbayevaarshat-cyber.github.io/jan-radar/';
+const okSite=u=>/^https:\/\/[^\s#]+$/.test(u||'');
+const HOSTED=!window.claude;
+const site=()=>okSite(L.site)?L.site:HOSTED&&/^https:/.test(location.href)?location.href.replace(/#.*$/,''):SITE_DEF;
+const kHash=code=>{const c=fcfg(L.furl),f=fullCfg(c);const p=['k',f?hx(c.fid):'0',...FK.map(k=>f&&c.e[k]||'0')];if(code)p.push(hx(code));return p.join('-')};
+const useSite=()=>!okForm(L.furl)||fullCfg(fcfg(L.furl));
+const qrFor=code=>useSite()?site()+'#'+kHash(code):formFor(code);
+const qrBase=()=>useSite()?site()+'#'+kHash(''):formBase();
+$('#usave').onclick=()=>{const u=$('#furl').value.trim(),s=$('#surl').value.trim(),w=$('#site').value.trim().replace(/#.*$/,'');const st=$('#ust');
+ if(w&&!okSite(w)){flash(st,'Сайттың мекенжайы https:// деп басталуы керек.',false);return}
  if(u&&!(okForm(u)&&u.includes('KOD'))){flash(st,'Сілтеме https://docs.google.com/forms/ деп басталып, ішінде KOD сөзі болуы керек. Алдын ала толтырылған сілтемені қайта алыңыз.',false);return}
  if(s&&!okForm(s)&&!/^https:\/\/forms\.gle\//.test(s)){flash(st,'Ұжым формасының сілтемесі Google Forms сілтемесі болуы керек.',false);return}
- L.furl=u;L.surl=s;save();flash(st,'Сақталды. QR-кодтар жаңартылды.');cards()};
+ L.furl=u;L.surl=s;L.site=w;save();flash(st,!u?'Сақталды. Форма жоқ, сондықтан QR сайттағы сауалнаманы демо режимде ашады.':fullCfg(fcfg(u))?'Сақталды. QR енді сайттағы сауалнаманы ашады, жауаптар Google Form-ға жазылады.':'Сақталды. Сілтемеде тек KOD бар, сондықтан QR Google Form-ның өзін ашады.');cards()};
 const formFor=code=>okForm(L.furl)?L.furl.replace('KOD',encodeURIComponent(code)):'https://docs.google.com/forms/d/e/ULGI/viewform?entry.1='+encodeURIComponent(code);
 const formBase=()=>okForm(L.furl)?L.furl.replace(/([?&])entry\.\d+=KOD&?/,'$1').replace(/[?&]$/,''):'https://docs.google.com/forms/d/e/ULGI/viewform';
 const HELP=[
@@ -903,7 +930,7 @@ function access(){
  cards()}
 function cards(){
  const R=rosterView().filter(r=>r.cls===$('#rc').value);
- $('#cards').innerHTML=(okForm(L.furl)?'':'<p class="warn" style="grid-column:1/-1;margin:0">Форма сілтемесі қойылмаған, сондықтан QR-кодтар үлгі ретінде ғана жасалды.</p>')+R.slice(0,12).map(r=>`<div class="card"><small>Жан радары · күнделікті белгі</small><div style="font-weight:600;margin-top:4px">${esc(r.name)}</div><small>${esc(r.cls)} сынып</small><div class="qr">${qrSvg(formFor(r.code))}</div><b>${esc(r.code)}</b><small>Камерамен сканерлеп, көңіл-күйіңді белгіле. Кодыңды ешкімге берме.</small></div>`).join('')+(R.length>12?`<p class="note" style="grid-column:1/-1">Тағы ${R.length-12} карточка жүктелетін файлда бар.</p>`:'');
+ $('#cards').innerHTML=(okForm(L.furl)?'':'<p class="warn" style="grid-column:1/-1;margin:0">Форма сілтемесі қойылмаған: QR сайттағы сауалнаманы демо режимде ашады, жауаптар ешқайда жіберілмейді.</p>')+(useSite()&&R[0]?`<p class="note" style="grid-column:1/-1;margin:0">QR оқушыны осы сайттағы сауалнамаға апарады. <a href="#${esc(kHash(R[0].code))}">Оқушы экранын осы жерде сынап көру</a></p>`:'')+R.slice(0,12).map(r=>`<div class="card"><small>Жан радары · күнделікті белгі</small><div style="font-weight:600;margin-top:4px">${esc(r.name)}</div><small>${esc(r.cls)} сынып</small><div class="qr">${qrSvg(qrFor(r.code))}</div><b>${esc(r.code)}</b><small>Камерамен сканерлеп, көңіл-күйіңді белгіле. Кодыңды ешкімге берме.</small></div>`).join('')+(R.length>12?`<p class="note" style="grid-column:1/-1">Тағы ${R.length-12} карточка жүктелетін файлда бар.</p>`:'');
 }
 $('#rc').onchange=access;
 $('#rt').onclick=e=>{const t=e.target;const id=t.dataset.nc||t.dataset.rd;if(!id)return;const i=L.roster.findIndex(r=>r.id===id);if(i<0)return;
@@ -913,10 +940,10 @@ $('#rab').onclick=()=>{const c=normCls($('#rac').value);const names=$('#ran').va
  names.forEach(n=>ensureRoster(c,n));L.view='real';save();$('#ran').value='';build();renderAll();$('#rc').value=c;access()};
 function cardsHTML(list){
  const by={};list.forEach(r=>(by[r.cls]=by[r.cls]||[]).push(r));
- const card=r=>`<div class="c"><div class="s">Жан радары · күнделікті белгі</div><div class="n">${esc(r.name)}</div><div class="s">${esc(r.cls)} сынып</div>${qrSvg(formFor(r.code))}<div class="k">${esc(r.code)}</div><div class="s">Камерамен сканерлеп, көңіл-күйіңді белгіле.<br>Кодыңды ешкімге берме.</div></div>`;
+ const card=r=>`<div class="c"><div class="s">Жан радары · күнделікті белгі</div><div class="n">${esc(r.name)}</div><div class="s">${esc(r.cls)} сынып</div>${qrSvg(qrFor(r.code))}<div class="k">${esc(r.code)}</div><div class="s">Камерамен сканерлеп, көңіл-күйіңді белгіле.<br>Кодыңды ешкімге берме.</div></div>`;
  const poster=(t,sub,url)=>`<div class="p"><h1>${esc(t)}</h1><p>${esc(sub)}</p><div class="pq">${qrSvg(url)}</div><p class="s">Қиын болса: 111 (тегін, тәулік бойы)</p></div>`;
  return `<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>Жан радары: QR-карточкалар</title><style>@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;margin:10mm;color:#111}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.c{border:1px dashed #888;border-radius:4mm;padding:3mm;text-align:center;break-inside:avoid}.c svg{width:36mm;height:36mm}.k{font-size:17pt;font-weight:bold;letter-spacing:1px}.n{font-size:11pt;font-weight:bold;margin-top:1mm}.s{font-size:8pt;color:#444}h2{break-before:page;margin:0 0 4mm}h2:first-of-type{break-before:auto}.p{break-before:page;text-align:center;padding-top:20mm}.p h1{font-size:34pt;margin:0}.p p{font-size:16pt}.pq svg{width:120mm;height:120mm}.hint{font-size:10pt;color:#444}@media print{.hint{display:none}}</style></head><body><p class="hint">Басып шығару үшін Ctrl+P (Mac: Cmd+P) батырмасын басыңыз. Карточкаларды қиып, әр оқушыға жеке беріңіз.</p>`+
-  Object.keys(by).map(c=>`<h2>${esc(c)} сынып</h2><div class="g">${by[c].map(card).join('')}</div>`+poster(`${c} сынып: көңіл-күй белгісі`,'Карточкаң жоқ па? Осы QR-ды сканерлеп, кодыңды жаз.',formBase())).join('')+
+  Object.keys(by).map(c=>`<h2>${esc(c)} сынып</h2><div class="g">${by[c].map(card).join('')}</div>`+poster(`${c} сынып: көңіл-күй белгісі`,'Карточкаң жоқ па? Осы QR-ды сканерлеп, сыныбың мен атыңды жаз.',qrBase())).join('')+
   (L.surl?poster('Ұжым пульсі','Аптасына бір рет, 3 сұрақ, толық анонимді.',L.surl):'')+`</body></html>`}
 let DLc=null;
 async function dl(name,data){const st=$('#dlst');if(!window.claude?.use){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:/\.csv$/.test(name)?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);flash(st,'Файл жүктелді.')}catch(e){flash(st,'Файлды сақтау мүмкін болмады.',false)}return}
@@ -964,7 +991,7 @@ $('#gl').onclick=e=>{const id=e.target.dataset.gdel;if(!id)return;L.gfiles=L.gfi
 const T2='Сынып,Аты-жөні,Апта,Орташа баға,Жіберілген сабақ\n7А,Әлиев Нұрасыл,1,8.2,0\n7А,Әлиев Нұрасыл,2,7.1,3';
 $('#tpl2').textContent=T2;
 const rdcsv=(inp,k)=>{inp.onchange=()=>{const f=inp.files[0];if(!f)return;f.text().then(t=>{const st=$('#dst');const old=L[k];L[k]=t;
- if(k==='csv1'){const h=(parseCSV(t)[0]||[]);if(col(h,['код','code'])<0||col(h,['көңіл','настроен','mood'])<0){L[k]=old;flash(st,'«Код» және «Көңіл-күй» бағандары табылмады.',false);return}}
+ if(k==='csv1'){const h=(parseCSV(t)[0]||[]);if((col(h,['код','code'])<0&&col(h,['аты','имя','фио','name'])<0)||col(h,['көңіл','настроен','mood'])<0){L[k]=old;flash(st,'«Код» (немесе «Аты-жөні») және «Көңіл-күй» бағандары табылмады.',false);return}}
  if(k==='csvS'){const h=(parseCSV(t)[0]||[]);if(col(h,['шарша','устал'])<0){L[k]=old;flash(st,'Ұжым пульсі бағандары табылмады.',false);return}}
  L.view='real';save();build();renderAll();flash(st,L.err?'Қате: '+L.err:'Жүктелді.',!L.err);inp.value=''})}};
 rdcsv($('#f1'),'csv1');rdcsv($('#f3'),'csvS');
@@ -983,8 +1010,53 @@ $('#qs').oninput=panel;
 $('#box').onclick=e=>{const k=e.target.dataset.read;if(!k)return;L.read[k]=!L.read[k];save();panel()};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
 function renderAll(){panel();stuSel();student();teacher();staff();access();glist();dmode();helpQR()}
+/* KIOSK: оқушы QR арқылы ашатын экран */
+let KQ=null,KS={};
+function kparse(h){const p=h.split('-');if(p.length<11)return{fid:null,e:{},code:''};const fid=p[1]==='0'?null:unhx(p[1]);const e={};FK.forEach((k,i)=>{if(/^\d+$/.test(p[2+i])&&p[2+i]!=='0')e[k]=p[2+i]});
+ return{fid:fid&&/^[A-Za-z0-9_-]+$/.test(fid)&&e.M&&(e.KOD||e.N)?fid:null,e,code:p[11]?unhx(p[11]).replace(/[^\p{L}\p{N}-]/gu,'').slice(0,20):''}}
+function kurl(view){const q=new URLSearchParams();if(view)q.set('usp','pp_url');const put=(k,v)=>{if(KQ.e[k]&&v)q.append('entry.'+KQ.e[k],v)};const yn=v=>v==null?'':v?'Иә':'Жоқ';
+ put('KOD',(KS.code||'').trim().toUpperCase());put('S',normCls(KS.cls));put('N',(KS.name||'').trim().replace(/\s+/g,' '));put('M',KS.m?String(KS.m):'');put('W',KS.w.join(', '));put('R',KS.rs.join(', '));put('H',KS.h?'Иә':'Жоқ');put('A',yn(KS.adult));put('U',yn(KS.hurt));
+ if(!view)q.set('submit','Submit');return `https://docs.google.com/forms/d/e/${KQ.fid}/${view?'viewform':'formResponse'}?${q}`}
+const kOk=()=>!!((KS.code||'').trim()||(normCls(KS.cls)&&(KS.name||'').trim().length>=2));
+async function kpost(){try{const q=new URL(kurl(false)).searchParams;q.delete('submit');await fetch(`https://docs.google.com/forms/d/e/${KQ.fid}/formResponse`,{method:'POST',mode:'no-cors',body:q});return true}catch(e){return false}}
+function khref(){const a=$('#ksend'),b=$('#kalt');if(a)a.href=kurl(false);if(b)b.href=kurl(true)}
+function kiosk(){const ph=$('#kph');if(!ph||!KQ)return;
+ if(KS.done){const low=KS.m&&KS.m<=2;
+  ph.innerHTML=`<h3>Рақмет!</h3>${KQ.fid?`<p>Жауабың жіберілді. Оны тек мектеп психологы көреді.${KS.h?' <b>Психолог сенімен байланысады.</b>':''}</p>${HOSTED?'':'<p class="note">Ашылған Google бетінде «Жауабыңыз жазылды» деген жазу шықса, бәрі дұрыс. Ол бетті жаба бер.</p>'}`:'<p class="warn">Демо режим: жауап ешқайда жіберілмеді. Психолог «Кіру және QR» бөліміне Google Form сілтемесін қойғанда, жауаптар жазыла бастайды.</p>'}
+  ${low?`<p><b>Бір минут бірге тыныс алайық.</b> Шеңбер үлкейгенде дем ал, кішірейгенде дем шығар.</p><div class="breathe" role="img" aria-label="Тыныс алу шеңбері"></div>`:'<p>Жақсы күн өткізуіңе тілектеспін!</p>'}
+  <button style="margin-top:14px;width:100%" id="kagain">Қайта белгілеу</button>`;return}
+ ph.innerHTML=`<p style="margin:0 0 4px;color:var(--mute)">${WD[new Date().getDay()]}, ${dm(TODAY)}${KQ.code?' · код '+esc(KQ.code):''}</p>
+ ${KQ.code?'':`<div class="two"><div><label for="kcls">Сыныбың</label><input id="kcls" autocomplete="off" value="${esc(KS.cls)}" placeholder="мысалы, 7А"></div><div><label for="kname">Аты-жөнің</label><input id="kname" autocomplete="off" value="${esc(KS.name)}" placeholder="Аты, тегі"></div></div><p class="note" style="margin:4px 0 0">Атыңды тек мектеп психологы көреді.</p>`}
+ <h3>Бүгін көңіл-күйің қандай?</h3>
+ <div class="faces">${[1,2,3,4,5].map(m=>`<button data-m="${m}" aria-pressed="${KS.m===m}">${face(m)}<span>${FACE[m]}</span></button>`).join('')}</div>
+ ${KS.m?`<h3 style="margin-top:18px">Сезіміңді сөзбен ата (3-ке дейін)</h3><div class="chips">${WORDS[KS.m].map(w=>`<button data-w="${esc(w)}" aria-pressed="${KS.w.includes(w)}">${esc(w)}</button>`).join('')}</div>
+ <h3>Неге байланысты? <span style="font-weight:500;color:var(--mute);font-size:15px">міндетті емес</span></h3><div class="chips">${REASONS.map(r=>`<button data-r="${esc(r)}" aria-pressed="${KS.rs.includes(r)}">${esc(r)}</button>`).join('')}</div>
+ <label class="help"><input type="checkbox" id="khh" ${KS.h?'checked':''}> Психологпен сөйлескім келеді</label>
+ <h3 style="margin-top:18px">Апталық 2 сұрақ</h3>
+ <div class="q"><span>Мектепте қиын болса, сөйлесе алатын ересек адамың бар ма?</span><div class="chips">${['Иә','Жоқ'].map(v=>`<button data-a="${v}" aria-pressed="${KS.adult===(v==='Иә')}">${v}</button>`).join('')}</div></div>
+ <div class="q"><span>Осы аптада біреу сені әдейі ренжітті ме, мазақ етті ме?</span><div class="chips">${['Иә','Жоқ'].map(v=>`<button data-u="${v}" aria-pressed="${KS.hurt===(v==='Иә')}">${v}</button>`).join('')}</div></div>
+ <p id="kerr" class="warn" hidden>Алдымен сыныбың мен аты-жөніңді жаз.</p>
+ ${KQ.fid&&HOSTED?`<button class="pri" id="ksend" style="width:100%;margin-top:8px">Жіберу</button><p class="note" style="margin-top:10px;text-align:center">Байланыс болмаса, <a id="kalt" target="_blank" rel="noopener">форманы ашып</a> жібер.</p>`:KQ.fid?`<a class="btn pri" id="ksend" target="_blank" rel="noopener" style="width:100%;margin-top:8px">Жіберу</a>
+ <p class="note" style="margin-top:10px;text-align:center">Жіберген соң Google беті ашылады. Онда «Жіберу» батырмасы шықса, соны бас. <a id="kalt" target="_blank" rel="noopener">Форманы ашу</a></p>`:`<button class="pri" id="ksend" style="width:100%;margin-top:8px">Жіберу (демо)</button>`}`:''}`;
+ if(KQ.fid)khref()}
+$('#kph').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(b.id==='kagain'){KS={m:0,w:[],rs:[],h:false,adult:null,hurt:null,done:false,code:KS.code,cls:KS.cls,name:KS.name};kiosk();return}
+ if(b.id==='ksend'){if(!kOk()){e.preventDefault();$('#kerr').hidden=false;($('#kcls')?.value?$('#kname'):$('#kcls'))?.focus();return}
+  if(b.tagName==='A'){setTimeout(()=>{KS.done=true;kiosk();scrollTo(0,0)},400);return}
+  e.preventDefault();if(KQ.fid){b.disabled=true;b.textContent='Жіберілуде…';kpost().then(ok=>{if(ok){KS.done=true;kiosk();scrollTo(0,0)}else{b.disabled=false;b.textContent='Қайта жіберу';const k=$('#kerr');k.textContent='Жіберілмеді. Интернетті тексеріп, қайта бас немесе төмендегі сілтемемен форманы аш.';k.hidden=false}});return}
+  KS.done=true;kiosk();scrollTo(0,0);return}
+ if(b.id==='kalt')return;
+ if(d.m){KS.m=+d.m;KS.w=[]}
+ else if(d.w){KS.w=KS.w.includes(d.w)?KS.w.filter(x=>x!==d.w):KS.w.length<3?[...KS.w,d.w]:KS.w}
+ else if(d.r){KS.rs=KS.rs.includes(d.r)?KS.rs.filter(x=>x!==d.r):[...KS.rs,d.r]}
+ else if(d.a){KS.adult=KS.adult===(d.a==='Иә')?null:d.a==='Иә'}else if(d.u){KS.hurt=KS.hurt===(d.u==='Иә')?null:d.u==='Иә'}
+ else return;kiosk()});
+$('#kph').addEventListener('input',e=>{const t=e.target.id;if(t==='kcls'||t==='kname'){KS[t==='kcls'?'cls':'name']=e.target.value;const k=$('#kerr');if(k)k.hidden=true;if(KQ.fid)khref()}});
+$('#kph').addEventListener('change',e=>{if(e.target.id==='khh'){KS.h=e.target.checked;if(KQ.fid)khref()}});
 const VIEWS=['panel','student','teacher','staff','access','data','about'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'panel';
+function route(){const h=location.hash.slice(1);const kio=/^k(-|$)/.test(h);document.body.classList.toggle('kiosk',kio);
+ if(kio){KQ=kparse(h);KS={m:0,w:[],rs:[],h:false,adult:null,hurt:null,done:false,code:KQ.code,cls:'',name:''};kiosk()}
+ const v=kio?'kiosk':VIEWS.includes(h)?h:'panel';
  for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===v);
  for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 addEventListener('hashchange',route);
