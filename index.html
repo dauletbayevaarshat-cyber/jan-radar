@@ -903,7 +903,7 @@ const SITE_DEF='https://dauletbayevaarshat-cyber.github.io/jan-radar/';
 const okSite=u=>/^https:\/\/[^\s#]+$/.test(u||'');
 const HOSTED=!window.claude;
 const site=()=>okSite(L.site)?L.site:HOSTED&&/^https:/.test(location.href)?location.href.replace(/#.*$/,''):SITE_DEF;
-const kHash=code=>{const c=fcfg(L.furl),f=fullCfg(c);const p=['k',f?hx(c.fid):'0',...FK.map(k=>f&&c.e[k]||'0')];if(code)p.push(hx(code));return p.join('-')};
+const kHash=code=>{if(L.furl===DEF_FURL)return code?'k-c-'+hx(code):'k';const c=fcfg(L.furl),f=fullCfg(c);const p=['k',f?hx(c.fid):'0',...FK.map(k=>f&&c.e[k]||'0')];if(code)p.push(hx(code));return p.join('-')};
 const useSite=()=>!okForm(L.furl)||fullCfg(fcfg(L.furl));
 const qrFor=code=>useSite()?site()+'#'+kHash(code):formFor(code);
 const qrBase=()=>useSite()?site()+'#'+kHash(''):formBase();
@@ -1015,7 +1015,7 @@ $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()}
 function renderAll(){panel();stuSel();student();teacher();staff();access();glist();dmode();helpQR()}
 /* KIOSK: оқушы QR арқылы ашатын экран */
 let KQ=null,KS={};
-function kparse(h){const p=h.split('-');if(p.length<11)return{fid:null,e:{},code:''};const fid=p[1]==='0'?null:unhx(p[1]);const e={};FK.forEach((k,i)=>{if(/^\d+$/.test(p[2+i])&&p[2+i]!=='0')e[k]=p[2+i]});
+function kparse(h){const p=h.split('-');if(p.length<11){const c=fcfg(DEF_FURL);return{fid:c.fid,e:c.e,code:p[1]==='c'&&p[2]?unhx(p[2]).replace(/[^\p{L}\p{N}-]/gu,'').slice(0,20):''}}const fid=p[1]==='0'?null:unhx(p[1]);const e={};FK.forEach((k,i)=>{if(/^\d+$/.test(p[2+i])&&p[2+i]!=='0')e[k]=p[2+i]});
  return{fid:fid&&/^[A-Za-z0-9_-]+$/.test(fid)&&e.M&&(e.KOD||e.N)?fid:null,e,code:p[11]?unhx(p[11]).replace(/[^\p{L}\p{N}-]/gu,'').slice(0,20):''}}
 function kurl(view){const q=new URLSearchParams();if(view)q.set('usp','pp_url');const put=(k,v)=>{if(KQ.e[k]&&v)q.append('entry.'+KQ.e[k],v)};const yn=v=>v==null?'':v?'Иә':'Жоқ';
  put('KOD',(KS.code||'').trim().toUpperCase());put('S',normCls(KS.cls));put('N',(KS.name||'').trim().replace(/\s+/g,' '));put('M',KS.m?String(KS.m):'');put('W',KS.w.join(', '));put('R',KS.rs.join(', '));put('H',KS.h?'Иә':'Жоқ');put('A',yn(KS.adult));put('U',yn(KS.hurt));
