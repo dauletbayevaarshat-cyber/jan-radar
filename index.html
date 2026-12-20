@@ -469,6 +469,9 @@ const KEY='janradar.v1';
 let L;try{L=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){L={}}
 for(const k of ['add','notes','box','staff','roster','gfiles'])L[k]=L[k]||[];
 for(const k of ['acts','read','pulse'])L[k]=L[k]||{};
+// Мектептің Google Form-дары (createJanRadarForms скриптімен жасалған)
+const DEF_FURL='https://docs.google.com/forms/d/e/1FAIpQLSdvrMrI5n7nHNAc7L1kg7vmau9K68dt5PE3PbMPyey6ce2uLg/viewform?usp=pp_url&entry.1368387144=KOD&entry.1611040106=S&entry.1477702388=N&entry.1497146730=M&entry.597968301=W&entry.1102311101=R&entry.905075367=H&entry.69064872=A&entry.1959625613=U',DEF_SURL='https://docs.google.com/forms/d/e/1FAIpQLSeORKHRpgBwIvqliwYyRA4ayMJVLWQwm_8EILHuXQvl5PSuMw/viewform';
+if(L.furl==null)L.furl=DEF_FURL;if(L.surl==null)L.surl=DEF_SURL;
 if(!L.view)L.view=L.csv1||L.roster.length?'real':'sample';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}};
 const flash=(el,t,ok=true)=>{el.className=ok?'ok':'warn';el.textContent=t};
